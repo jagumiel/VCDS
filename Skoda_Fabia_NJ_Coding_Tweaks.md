@@ -1,6 +1,8 @@
 # Skoda Fabia III (NJ) — Offline VCDS tweak tutorials
 
-**Model:** Fabia III (NJ), 2014–2021. Use the clickable contents to jump to any of the 61 original tweaks or 11 forum findings below.
+> Research companion in Spanish: [Advanced guide for a basic-trim 2021 Fabia NJ](Guia_Avanzada_VCDS_Fabia_NJ_MY2021.md). It documents compatibility evidence, source coverage, backup workflow and gaps. The catalog below remains a source-derived inventory; a listed procedure is not proof that the channel exists on every car.
+
+**Model:** Fabia III (NJ), 2014–2021. Use the clickable contents to jump to any of the 61 original tweaks or 13 forum findings below. The newer VAG-Coding Climatronic item is also included in the additional findings.
 
 > Before coding, save a full VCDS Auto-Scan and original coding/adaptation values. Use stable voltage, ignition on and engine off. Availability depends on installed modules and equipment. Verify the channel shown by your own controller; never guess a value. Do not disable legally required lighting or safety features.
 
@@ -88,7 +90,7 @@
 
 - [Automatic interior-light fade](#tweak-61) — Makes interior lights (door handles, dashboard, centre console) fade in/out instead of switching abruptly.
 
-### Additional findings from BRISKODA (forum list)
+### Community additions index
 
 - [Key-left-in-ignition chime](#forum-01) — Adds a warning ding when the key is left in the ignition; listed as a Carista feature.
 - [Adjust automatic-light sensitivity](#forum-02) — Makes the Auto Light sensitivity setting available in the radio; requires Light Assist according to the forum.
@@ -101,6 +103,8 @@
 - [Rear-window tear wipe](#forum-09) — Enables a post-wash wipe for the rear window; distinct from the existing front-screen tear wipe.
 - [Enable Hill Hold Control](#forum-10) — Forum describes an activation coding separate from the existing Hill Start Assist setting adjustment; availability is inconsistent.
 - [Fog-lamp coding after retrofit](#forum-11) — Adds coding for fog lamps after hardware installation; this is a retrofit procedure, not a software-only tweak.
+- [Show Climatronic fan speed in Auto mode](#forum-12) — Displays blower speed in Auto mode on compatible Climatronic units (not manual air conditioning).
+- [Lower passenger mirror in reverse](#forum-13) — Tilts the passenger mirror down in reverse; requires compatible mirror position memory and equipment.
 ## Tutorials
 
 ### 1. Activate “Green Score Monitor” mode {#tweak-01}
@@ -363,7 +367,7 @@
 
 **Purpose:** Folds mirrors on vehicle lock; requires electrically folding mirrors.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** ANKK-Vagcom documents this on a 2015 Fabia NJ with example door modules `5Q0 959 592 A` (passenger) and `5Q0 959 593 A` (driver); it is not demonstrated for facelift MY2021. Requires factory electrically folding mirrors and matching door modules. In 52 – Passenger Door → Coding → Long Coding Helper, Byte 4 Bit 6 = `Comfort Mirror Folding active`; repeat in 42 – Driver Door. Then in 09 – Central Electrics → Security Access `31347` → Adaptation, set `(23)-Access control 2-Funk Spiegelanklappen` = `active` and `(26)-Access control 2-Menuesteuerung Funk Spiegel anklappen` = `active`. Only proceed if listed modules/channels match; save original coding first.
 
 [↑ Contents](#contents)
 
@@ -379,7 +383,7 @@
 
 **Purpose:** Enables audible lock/unlock confirmation using alarm beep or horn.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** ANKK Fabia NJ documentation uses Controller 09 → Security Access `31347` → Adaptation. Set `(1)-Acknowledgement signals-Akustische Rueckmeldung entriegeln` = `Yes`, `(2)-Acknowledgement signals-Akustische Rueckmeldung verriegeln` = `Yes`, `(8)-Acknowledgement signals-Akustische Rueckmeldung global` = `active`, and `Menuesteuerung akustische Rueckmeldung` = `active`. Choose a feedback duration only if that channel is present. The source separately names `Akustische Rueckmeldung Signalhorn` for horn confirmation on cars without alarm equipment. Check local requirements and confirm the exact channel names on the installed BCM before coding.
 
 [↑ Contents](#contents)
 
@@ -591,7 +595,7 @@
 
 [↑ Contents](#contents)
 
-### BRISKODA additions: forum-only tweaks and variants
+### Additional community findings: BRISKODA and other sources
 
 These entries were not present as distinct options in the original 61-item VAG Coding list. They are community-reported and may depend on lamp hardware, control-unit dataset, market and trim. Back up coding first and test each change individually.
 
@@ -690,6 +694,22 @@ Channel naming varies with lamp/controller configuration. Verify every output an
 **What it does:** Configures fog-lamp outputs after physical fog lamps have been retrofitted; this requires the hardware and correct wiring.
 
 **VCDS path:** Controller 09 → Adaptation. For `Leuchte12NL LB40`, change load type from `Nicht Aktiv` to `Allgemein Scheinwerfer`, set `Lichtfunktion A12` to `Nebellicht Links`, and raise `Dimming AB 12` from 0 to 100. For `Leuchte13NL RB3`, change load type from `Nicht Aktiv` to `Allgemein Scheinwerfer`, set `Lichtfunktion A13` to `Nebellicht Rechts`, and raise `Dimming AB 13` from 0 to 100. Confirm pinout, lamp type and output mapping before coding; retrofit coding alone does not install or wire the lamps.
+
+[↑ Contents](#contents)
+
+#### Show Climatronic fan speed in Auto mode {#forum-12}
+
+**What it does:** Displays the blower speed while automatic climate control is active. Requires address 08 (Climatronic/Auto HVAC); this is not available on cars with only manual air conditioning.
+
+**VCDS path:** Address 08 – Auto HVAC → Coding – 07 → Long Coding Helper → Byte 8 → enable Bit 0, labelled `Blower Display in Auto Operation active`. The source's exact applicability to each BCM/HVAC software variant, including MY2021, has not been independently demonstrated. Record the original coding and confirm the label appears on your controller before changing it.
+
+[↑ Contents](#contents)
+
+#### Lower passenger mirror in reverse {#forum-13}
+
+**What it does:** Tilts the passenger-side mirror down when reverse is selected so the driver can see the kerb. The source says the mirror selector must be set to `R`; it also requires the mirror position-memory function and a compatible infotainment setting.
+
+**VCDS path:** Controller 52 – Passenger Door → Coding – 07 → Long Coding Helper → Byte 4: enable Bit 2 (`Reverse Gear Mirror Dipping active`) and Bit 3 (`Position Memory for Reverse Gear Mirror Dipping active`). This is the procedure published for a 2015 Fabia NJ and illustrated with a `5Q0 959 592 A` module. It is not validated on facelift MY2021. Do not assume the bits or prerequisites match your door controller; check its own label and original coding first.
 
 [↑ Contents](#contents)
 

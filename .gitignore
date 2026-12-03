@@ -1,0 +1,9 @@
+# Keep vehicle-specific VCDS diagnostics out of the repository.
+**/Auto-Scan*.txt
+**/Autoscan*.txt
+**/*autoscan*.txt
+**/Log-*.txt
+**/log-*.txt
+**/Logs/
+**/*.PLA
+**/*.PLB
