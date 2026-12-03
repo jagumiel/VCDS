@@ -10,101 +10,101 @@
 
 ### Infotainment, displays and connectivity
 
-- [Activate “Green Score Monitor” mode](#tweak-01) — Adds the ECO MODE graph to MIB2 Amundsen/Bolero.
-- [Activate Driving School mode](#tweak-02) — Adds a driving-school view to Amundsen/Bolero, including indicators and speed.
-- [Activate hidden menu](#tweak-03) — Enables the MIB2 green test/engineering menu (source warns that changes made there may lock up or prevent MIB2 startup).
-- [Activate Off-Road Mode on MIB2](#tweak-04) — Adds the Offroad Information screen to a navigation-equipped MIB2 Amundsen.
-- [Add CarPlay / Android Auto after activating SmartLink MIB2 2xxT](#tweak-05) — Adds smartphone projection to compatible MIB2 SmartLink systems (check the article’s unit/part-number prerequisites).
-- [Change Bolero start logo](#tweak-06) — Selects a different startup logo for the Bolero radio.
-- [Change the vehicle image in MIB2](#tweak-07) — Changes the vehicle graphic shown by Bolero/Amundsen/Columbus MIB2.
-- [Deactivate AM frequency](#tweak-08) — Removes/disables the AM band in the radio interface.
-- [Deactivate MirrorLink](#tweak-09) — Removes/disables MirrorLink from MIB SmartLink.
-- [Enable USB port for iPhone CarPlay (retrofit)](#tweak-10) — Enables CarPlay via a compatible MIB2 USB port after SmartLink activation and USB/cable retrofit.
-- [Lock CD/DVD eject button](#tweak-11) — Locks or unlocks the infotainment CD/DVD eject control.
-- [Microphone sensitivity adjustment](#tweak-12) — Adjusts hands-free microphone level.
+- (01) [Activate “Green Score Monitor” mode](#tweak-01) — Adds the ECO MODE graph to MIB2 Amundsen/Bolero.
+- (02) [Activate Driving School mode](#tweak-02) — Adds a driving-school view to Amundsen/Bolero, including indicators and speed.
+- (03) [Activate hidden menu](#tweak-03) — Enables the MIB2 green test/engineering menu (source warns that changes made there may lock up or prevent MIB2 startup).
+- (04) [Activate Off-Road Mode on MIB2](#tweak-04) — Adds the Offroad Information screen to a navigation-equipped MIB2 Amundsen.
+- (05) [Add CarPlay / Android Auto after activating SmartLink MIB2 2xxT](#tweak-05) — Adds smartphone projection to compatible MIB2 SmartLink systems (check the article’s unit/part-number prerequisites).
+- (06) [Change Bolero start logo](#tweak-06) — Selects a different startup logo for the Bolero radio.
+- (07) [Change the vehicle image in MIB2](#tweak-07) — Changes the vehicle graphic shown by Bolero/Amundsen/Columbus MIB2.
+- (08) [Deactivate AM frequency](#tweak-08) — Removes/disables the AM band in the radio interface.
+- (09) [Deactivate MirrorLink](#tweak-09) — Removes/disables MirrorLink from MIB SmartLink.
+- (10) [Enable USB port for iPhone CarPlay (retrofit)](#tweak-10) — Enables CarPlay via a compatible MIB2 USB port after SmartLink activation and USB/cable retrofit.
+- (11) [Lock CD/DVD eject button](#tweak-11) — Locks or unlocks the infotainment CD/DVD eject control.
+- (12) [Microphone sensitivity adjustment](#tweak-12) — Adjusts hands-free microphone level.
 
 ### Lighting and visibility
 
-- [DRL only in Auto position](#tweak-13) — Restricts daytime running lights to the headlight switch’s Auto position.
-- [Coming / Leaving Home with fog lamps](#tweak-14) — Uses the fog lamps for Coming Home/Leaving Home.
-- [Coming / Leaving Home with fog lamps, Xenon and LEDs](#tweak-15) — Adds fog lamps alongside LED/Xenon lighting for Coming Home/Leaving Home; source warns that several coding lines are involved.
-- [Coming Home automatic](#tweak-16) — Activates Coming Home automatically without a headlight-flash action.
-- [Coming Home on opening the driver’s door](#tweak-17) — Triggers Coming Home when the driver’s door is opened instead of when the key is removed.
-- [Corner Lights](#tweak-18) — Uses fog lamps as cornering lights.
-- [Corner Lights with turn signals](#tweak-19) — Lights the corresponding side when its turn signal is activated.
-- [DRL deactivation with handbrake](#tweak-20) — Switches DRLs off when the handbrake is applied.
-- [DRL on/off via display](#tweak-21) — Adds a display setting to enable/disable DRLs on supported infotainment. The source explicitly says to check local regulations and inspection requirements.
-- [Flash mode lights during emergency braking](#tweak-22) — Flashes brake/indicator lights during emergency braking.
-- [Flashing headlights with fog lights](#tweak-23) — Allows fog lamps to operate together with high beam.
-- [Rear lights with DRL](#tweak-24) — Turns on rear lights together with daytime running lights (Scandinavian DRL behavior).
-- [Fog lights as DRL](#tweak-25) — Uses fog lights as daytime running lights.
-- [US turn signal](#tweak-26) — Configures US-style indicator behavior; source notes multiple coding lines.
+- (13) [DRL only in Auto position](#tweak-13) — Restricts daytime running lights to the headlight switch’s Auto position.
+- (14) [Coming / Leaving Home with fog lamps](#tweak-14) — Uses the fog lamps for Coming Home/Leaving Home.
+- (15) [Coming / Leaving Home with fog lamps, Xenon and LEDs](#tweak-15) — Adds fog lamps alongside LED/Xenon lighting for Coming Home/Leaving Home; source warns that several coding lines are involved.
+- (16) [Coming Home automatic](#tweak-16) — Activates Coming Home automatically without a headlight-flash action.
+- (17) [Coming Home on opening the driver’s door](#tweak-17) — Triggers Coming Home when the driver’s door is opened instead of when the key is removed.
+- (18) [Corner Lights](#tweak-18) — Uses fog lamps as cornering lights.
+- (19) [Corner Lights with turn signals](#tweak-19) — Lights the corresponding side when its turn signal is activated.
+- (20) [DRL deactivation with handbrake](#tweak-20) — Switches DRLs off when the handbrake is applied.
+- (21) [DRL on/off via display](#tweak-21) — Adds a display setting to enable/disable DRLs on supported infotainment. The source explicitly says to check local regulations and inspection requirements.
+- (22) [Flash mode lights during emergency braking](#tweak-22) — Flashes brake/indicator lights during emergency braking.
+- (23) [Flashing headlights with fog lights](#tweak-23) — Allows fog lamps to operate together with high beam.
+- (24) [Rear lights with DRL](#tweak-24) — Turns on rear lights together with daytime running lights (Scandinavian DRL behavior).
+- (25) [Fog lights as DRL](#tweak-25) — Uses fog lights as daytime running lights.
+- (26) [US turn signal](#tweak-26) — Configures US-style indicator behavior; source notes multiple coding lines.
 
 ### Doors, windows and mirrors
 
-- [Window operation with ignition off](#tweak-27) — Allows windows to be operated with ignition off and a door open.
-- [Automatic door locking](#tweak-28) — Locks doors automatically from approximately 15 km/h.
-- [Automatic door unlocking after 30 seconds](#tweak-29) — Re-lock/unlock behavior when the vehicle has been unlocked but no door is opened within 30 seconds (see source wording and exact behavior).
-- [Automatic door unlocking](#tweak-30) — Unlocks doors when the ignition key is removed.
-- [Automatic door unlocking with DSG in P](#tweak-31) — Unlocks doors when the DSG selector is moved to Park.
-- [Automatic window closure when locked](#tweak-32) — Closes windows when locking and adds a door-settings menu option on supported vehicles.
-- [Automatically folding mirrors](#tweak-33) — Folds mirrors on vehicle lock; requires electrically folding mirrors.
-- [Mirror folding with remote control](#tweak-34) — Adds/sets mirror folding via remote locking; requires folding-mirror equipment.
-- [Door lock/unlock confirmation (beep/horn)](#tweak-35) — Enables audible lock/unlock confirmation using alarm beep or horn.
-- [Programming a Remote Control](#tweak-36) — Pairs a remote control with central locking; read the article warning and ensure all intended remotes are available.
-- [Resetting the Remote Controls](#tweak-37) — Resets remotes paired to the vehicle; source warns that all remotes will be affected.
+- (27) [Window operation with ignition off](#tweak-27) — Allows windows to be operated with ignition off and a door open.
+- (28) [Automatic door locking](#tweak-28) — Locks doors automatically from approximately 15 km/h.
+- (29) [Automatic door unlocking after 30 seconds](#tweak-29) — Re-lock/unlock behavior when the vehicle has been unlocked but no door is opened within 30 seconds (see source wording and exact behavior).
+- (30) [Automatic door unlocking](#tweak-30) — Unlocks doors when the ignition key is removed.
+- (31) [Automatic door unlocking with DSG in P](#tweak-31) — Unlocks doors when the DSG selector is moved to Park.
+- (32) [Automatic window closure when locked](#tweak-32) — Closes windows when locking and adds a door-settings menu option on supported vehicles.
+- (33) [Automatically folding mirrors](#tweak-33) — Folds mirrors on vehicle lock; requires electrically folding mirrors.
+- (34) [Mirror folding with remote control](#tweak-34) — Adds/sets mirror folding via remote locking; requires folding-mirror equipment.
+- (35) [Door lock/unlock confirmation (beep/horn)](#tweak-35) — Enables audible lock/unlock confirmation using alarm beep or horn.
+- (36) [Programming a Remote Control](#tweak-36) — Pairs a remote control with central locking; read the article warning and ensure all intended remotes are available.
+- (37) [Resetting the Remote Controls](#tweak-37) — Resets remotes paired to the vehicle; source warns that all remotes will be affected.
 
 ### Wipers and rain functions
 
-- [Wiper position menu on screen](#tweak-38) — Adds the wiper service/replacement position to the display menu.
-- [Wipers on key removal](#tweak-39) — Configures whether wipers stop immediately when the key is removed or return to their resting position.
-- [Deactivate rear wiper when reversing](#tweak-40) — Changes rear-wiper behavior when reverse is selected.
-- [Tear Wiping](#tweak-41) — Adds an extra wipe after using the windscreen washer to clear remaining water.
+- (38) [Wiper position menu on screen](#tweak-38) — Adds the wiper service/replacement position to the display menu.
+- (39) [Wipers on key removal](#tweak-39) — Configures whether wipers stop immediately when the key is removed or return to their resting position.
+- (40) [Deactivate rear wiper when reversing](#tweak-40) — Changes rear-wiper behavior when reverse is selected.
+- (41) [Tear Wiping](#tweak-41) — Adds an extra wipe after using the windscreen washer to clear remaining water.
 
 ### Driving, braking and vehicle behavior
 
-- [Brake disc drying](#tweak-42) — Adjusts brake-disc drying intensity, intended to reduce wet-weather braking noise/response variation.
-- [Electronic differential lock (XDS)](#tweak-43) — Adjusts XDS behavior; this is a brake-based traction/stability function.
-- [Hill Start Assist](#tweak-44) — Adjusts Hill Start Assist behavior.
-- [Increase gas pedal sensitivity](#tweak-45) — Alters accelerator response (source notes the effect is more pronounced with DSG than manual transmission).
-- [Modifying power steering hardness](#tweak-46) — Selects softer/Comfort or firmer/Dynamic steering assistance settings.
-- [Start/Stop deactivation](#tweak-47) — Disables Start/Stop through coding; the exact coding lines depend on vehicle configuration.
-- [Radar deactivation speed (or reversing camera)](#tweak-48) — Sets the speed at which parking radar and/or rear camera deactivate.
+- (42) [Brake disc drying](#tweak-42) — Adjusts brake-disc drying intensity, intended to reduce wet-weather braking noise/response variation.
+- (43) [Electronic differential lock (XDS)](#tweak-43) — Adjusts XDS behavior; this is a brake-based traction/stability function.
+- (44) [Hill Start Assist](#tweak-44) — Adjusts Hill Start Assist behavior.
+- (45) [Increase gas pedal sensitivity](#tweak-45) — Alters accelerator response (source notes the effect is more pronounced with DSG than manual transmission).
+- (46) [Modifying power steering hardness](#tweak-46) — Selects softer/Comfort or firmer/Dynamic steering assistance settings.
+- (47) [Start/Stop deactivation](#tweak-47) — Disables Start/Stop through coding; the exact coding lines depend on vehicle configuration.
+- (48) [Radar deactivation speed (or reversing camera)](#tweak-48) — Sets the speed at which parking radar and/or rear camera deactivate.
 
 ### Dashboard, alerts and convenience
 
-- [Change warning thresholds for icy conditions](#tweak-49) — Sets the outside-temperature threshold for the ice-risk warning.
-- [Comfort turn signal](#tweak-50) — Sets the number of flashes for lane-change/comfort indicators.
-- [Correction of OBD consumption display](#tweak-51) — Adjusts the onboard-computer fuel-consumption display calibration.
-- [Deactivate open door alarm with ignition](#tweak-52) — Disables the warning triggered by opening a door with ignition on (source describes selector position P).
-- [Deactivate parking aid activation beep](#tweak-53) — Disables the beep when reverse is selected or parking aid is activated manually.
-- [Delete belt alarm](#tweak-54) — Suppresses the seat-belt audible warning and instrument warning lamp. This affects a safety reminder; retain seat-belt use and check legal requirements.
-- [Disable horn without ignition](#tweak-55) — Enables/disables horn operation with ignition off.
-- [Disable parking-assist audio reduction](#tweak-56) — Prevents audio volume reduction when reverse/parking aid is active.
-- [Needle check](#tweak-57) — Activates instrument-needle sweep at startup.
-- [Oil temperature on OBD](#tweak-58) — Displays engine-oil temperature in the onboard computer.
-- [Refuel quantity display on OBD](#tweak-59) — Displays estimated fuel quantity needed to fill the tank.
-- [Lap Timer](#tweak-60) — Adds a stopwatch to the onboard computer; source says it is for vehicles with a color OBD display.
+- (49) [Change warning thresholds for icy conditions](#tweak-49) — Sets the outside-temperature threshold for the ice-risk warning.
+- (50) [Comfort turn signal](#tweak-50) — Sets the number of flashes for lane-change/comfort indicators.
+- (51) [Correction of OBD consumption display](#tweak-51) — Adjusts the onboard-computer fuel-consumption display calibration.
+- (52) [Deactivate open door alarm with ignition](#tweak-52) — Disables the warning triggered by opening a door with ignition on (source describes selector position P).
+- (53) [Deactivate parking aid activation beep](#tweak-53) — Disables the beep when reverse is selected or parking aid is activated manually.
+- (54) [Delete belt alarm](#tweak-54) — Suppresses the seat-belt audible warning and instrument warning lamp. This affects a safety reminder; retain seat-belt use and check legal requirements.
+- (55) [Disable horn without ignition](#tweak-55) — Enables/disables horn operation with ignition off.
+- (56) [Disable parking-assist audio reduction](#tweak-56) — Prevents audio volume reduction when reverse/parking aid is active.
+- (57) [Needle check](#tweak-57) — Activates instrument-needle sweep at startup.
+- (58) [Oil temperature on OBD](#tweak-58) — Displays engine-oil temperature in the onboard computer.
+- (59) [Refuel quantity display on OBD](#tweak-59) — Displays estimated fuel quantity needed to fill the tank.
+- (60) [Lap Timer](#tweak-60) — Adds a stopwatch to the onboard computer; source says it is for vehicles with a color OBD display.
 
 ### Other
 
-- [Automatic interior-light fade](#tweak-61) — Makes interior lights (door handles, dashboard, centre console) fade in/out instead of switching abruptly.
+- (61) [Automatic interior-light fade](#tweak-61) — Makes interior lights (door handles, dashboard, centre console) fade in/out instead of switching abruptly.
 
 ### Community additions index
 
-- [Key-left-in-ignition chime](#forum-01) — Adds a warning ding when the key is left in the ignition; listed as a Carista feature.
-- [Adjust automatic-light sensitivity](#forum-02) — Makes the Auto Light sensitivity setting available in the radio; requires Light Assist according to the forum.
-- [Dim LED DRLs with indicators](#forum-03) — Dims the corresponding LED daytime running light while the turn signal flashes.
-- [Coming/Leaving Home using DRLs, without fog lamps](#forum-04) — Uses DRL channels for the Coming/Leaving Home function when fog lamps are absent.
-- [Coming/Leaving Home without a light sensor](#forum-05) — Configures several exterior-light channels for approach lighting on cars without a light sensor.
-- [Dim number-plate lamps when boot is open](#forum-06) — Sets the brightness of the number-plate lamps while the boot is open.
-- [Amber mirror indicators with interior lighting](#forum-07) — Activates the mirror indicator lamps with the interior-light function.
-- [Parking sensor trajectory display](#forum-08) — Enables the path/trajectory overlay in the optical parking display.
-- [Rear-window tear wipe](#forum-09) — Enables a post-wash wipe for the rear window; distinct from the existing front-screen tear wipe.
-- [Enable Hill Hold Control](#forum-10) — Forum describes an activation coding separate from the existing Hill Start Assist setting adjustment; availability is inconsistent.
-- [Fog-lamp coding after retrofit](#forum-11) — Adds coding for fog lamps after hardware installation; this is a retrofit procedure, not a software-only tweak.
-- [Show Climatronic fan speed in Auto mode](#forum-12) — Displays blower speed in Auto mode on compatible Climatronic units (not manual air conditioning).
-- [Lower passenger mirror in reverse](#forum-13) — Tilts the passenger mirror down in reverse; requires compatible mirror position memory and equipment.
+- (F01) [Key-left-in-ignition chime](#forum-01) — Adds a warning ding when the key is left in the ignition; listed as a Carista feature.
+- (F02) [Adjust automatic-light sensitivity](#forum-02) — Makes the Auto Light sensitivity setting available in the radio; requires Light Assist according to the forum.
+- (F03) [Dim LED DRLs with indicators](#forum-03) — Dims the corresponding LED daytime running light while the turn signal flashes.
+- (F04) [Coming/Leaving Home using DRLs, without fog lamps](#forum-04) — Uses DRL channels for the Coming/Leaving Home function when fog lamps are absent.
+- (F05) [Coming/Leaving Home without a light sensor](#forum-05) — Configures several exterior-light channels for approach lighting on cars without a light sensor.
+- (F06) [Dim number-plate lamps when boot is open](#forum-06) — Sets the brightness of the number-plate lamps while the boot is open.
+- (F07) [Amber mirror indicators with interior lighting](#forum-07) — Activates the mirror indicator lamps with the interior-light function.
+- (F08) [Parking sensor trajectory display](#forum-08) — Enables the path/trajectory overlay in the optical parking display.
+- (F09) [Rear-window tear wipe](#forum-09) — Enables a post-wash wipe for the rear window; distinct from the existing front-screen tear wipe.
+- (F10) [Enable Hill Hold Control](#forum-10) — Forum describes an activation coding separate from the existing Hill Start Assist setting adjustment; availability is inconsistent.
+- (F11) [Fog-lamp coding after retrofit](#forum-11) — Adds coding for fog lamps after hardware installation; this is a retrofit procedure, not a software-only tweak.
+- (F12) [Show Climatronic fan speed in Auto mode](#forum-12) — Displays blower speed in Auto mode on compatible Climatronic units (not manual air conditioning).
+- (F13) [Lower passenger mirror in reverse](#forum-13) — Tilts the passenger mirror down in reverse; requires compatible mirror position memory and equipment.
 ## Tutorials
 
 ### 1. Activate “Green Score Monitor” mode {#tweak-01}
