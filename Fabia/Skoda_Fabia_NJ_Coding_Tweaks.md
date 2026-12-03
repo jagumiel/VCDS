@@ -2,7 +2,7 @@
 
 > Research companion in Spanish: [Advanced guide for a 2021 Fabia NJ](Guia_Avanzada_VCDS_Fabia_NJ_MY2021.md). It documents compatibility evidence, source coverage, backup workflow and gaps. The catalog below remains a source-derived inventory; a listed procedure is not proof that the channel exists on every car.
 
-**Model:** Fabia III (NJ), 2014–2021. Use the clickable contents to jump to any of the 61 original tweaks or 15 forum findings below. The newer VAG-Coding Climatronic item is also included in the additional findings.
+**Model:** Fabia III (NJ), 2014–2021. The contents cover 61 original tweaks and 17 additional findings. For oil, temperatures, wear and live data, see the [MY2021 diagnostics guide](Guia_Avanzada_VCDS_Fabia_NJ_MY2021.md#lectura-de-datos-en-vivo).
 
 > Before coding, save a full VCDS Auto-Scan and original coding/adaptation values. Use stable voltage, ignition on and engine off. Availability depends on installed modules and equipment. Verify the channel shown by your own controller; never guess a value. Do not disable legally required lighting or safety features.
 
@@ -107,6 +107,9 @@
 - (F13) [Lower passenger mirror in reverse](#forum-13) — Tilts the passenger mirror down in reverse; requires compatible mirror position memory and equipment.
 - (F14) [Add selectable ESC Sport / ESC mode](#forum-14) — Community reports describe adding ESC Sport and possibly ESC Off to the vehicle’s ESC settings; the exact menu options and coding compatibility need checking on this car.
 - (F15) [Register a replacement battery](#forum-15) — Updates the battery-management data in the Gateway after battery replacement, if those adaptation channels are available.
+- (F16) [Rear window heater timer](#forum-16) — Adjusts the heated rear window timeout on BCMs that expose the timer.
+- (F17) [Acceleration display candidate](#forum-17) — A pre-facelift cluster label suggests a display option. Check whether the installed cluster exposes it.
+
 ## Tutorials
 
 ### 1. Activate “Green Score Monitor” mode {#tweak-01}
@@ -457,13 +460,13 @@
 
 **Purpose:** Adjusts Hill Start Assist behavior.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** On a car with Hill Start Assist already enabled, open **03 – ABS Brakes → Adaptation – 10** and find `Hill Start Assistant`. Record the stored value. The Fabia NJ source lists `Normal`, `Early` and `Late` and specifies no Security Access code for this adaptation. Check support on your controller. The separate Hill Hold activation is covered in F10.
 
 [↑ Contents](#contents)
 
 ### 45. Increase gas pedal sensitivity {#tweak-45}
 
-**Purpose:** Alters accelerator response (source notes the effect is more pronounced with DSG than manual transmission).
+**Purpose:** May alter perceived accelerator response. The published channel controls driving profile switchover and its effect can depend on equipment. VCDS does not use this channel to increase engine power.
 
 **Procedure:** Open 44 → Security Access 19249 → Adaptation → `Driving profile switchover`; choose `directly: controlled by threshold value`.
 
@@ -569,7 +572,7 @@
 
 **Purpose:** Displays engine-oil temperature in the onboard computer.
 
-**Procedure:** Open 17 → Coding → Long Coding Helper → Byte 10, Bit 1: enable `Display Oil Temperature`.
+**Procedure:** Open **17 – Instruments → Coding – 07 → Long Coding Helper → Byte 10**. Enable **Bit 1** if VCDS labels it `Display Oil Temperature` and the car provides a valid temperature signal. The published NJ procedure specifies no Security Access code. This option displays temperature in the cluster. See the [oil diagnostics guide](Guia_Avanzada_VCDS_Fabia_NJ_MY2021.md#aceite-y-temperaturas) for the oil level and service interval data.
 
 [↑ Contents](#contents)
 
@@ -734,6 +737,28 @@ Channel naming varies with lamp/controller configuration. Verify every output an
 **Procedure:** Connect with VCDS or OBDeleven and open Address 19 – CAN Gateway → Adaptation. Locate the battery adaptation channels (OBDeleven groups them as `Battery Adaptations`). Enter the replacement battery's actual rated capacity (Ah), manufacturer, serial number and technology (`EFB`, `AGM`/`Fleece`, or `Wet`, as appropriate). Save each accepted value. Do not copy example values from forum posts. If replacing like-for-like, retain the correct capacity and technology and update the serial number as required by the controller; if capacity or chemistry changes, update those fields to match the fitted battery. Ross-Tech documents that UDS Gateway channel labels vary and can expose these fields individually.
 
 **When to do it:** Forum advice differs on whether registration is essential after an identical like-for-like replacement. It is particularly important to enter the correct chemistry and capacity when either changes; some Fabia owners recommend registering even a like-for-like battery to refresh the energy-management record. Confirm the new battery is the correct stop/start type for the vehicle. If Address 19 does not expose battery channels, do not guess another module or coding value.
+
+See [maintenance with VCDS](Guia_Avanzada_VCDS_Fabia_NJ_MY2021.md#mantenimiento-con-vcds) for common UDS channel IDs and access requirements.
+
+[↑ Contents](#contents)
+
+<a id="forum-16"></a>
+
+#### Rear window heater timer
+
+**Procedure:** Open **09 – Central Electrics → Adaptation – 10** and search for `Window heater` or `Heckscheibenheizung Zeitwert`. Record the stored time and unit. If the matching channel is available and the controller reports the timeout in seconds, enter the desired duration within the range shown and save it. Time a normal heating cycle to check the result. Restore the recorded value if the behavior is unexpected.
+
+**Access and compatibility:** Wirer shows `600 s` in a 2016 NJ and warns that later models may behave differently. The PQ26 community reference lists **`31347`** for this adaptation. The code, scaling and timer behavior remain unverified on this MY2021 BCM.
+
+[↑ Contents](#contents)
+
+<a id="forum-17"></a>
+
+#### Acceleration display candidate
+
+**Where to check:** Open **17 – Instruments → Coding – 07 → Long Coding Helper** and inspect **Byte 10, Bit 2** for `Display Acceleration`. Wirer shows that label on a pre-facelift `6V0 920 740 A` cluster. There is no documented access code for this inspection.
+
+**Evidence:** The screenshot shows the bit set. It provides no functional demonstration of a Fabia acceleration display, so this is a label to verify on the installed cluster. For a live reading, search for `longitudinal acceleration` and `lateral acceleration` in the ABS measuring values if the controller exposes them.
 
 [↑ Contents](#contents)
 

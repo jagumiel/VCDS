@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-03
+
+- Ampliada la guía MY2021 con lectura y exportación de datos del DKLD, interpretación de aceite, temperaturas, indicios de desgaste y operaciones de mantenimiento.
+- Documentados los accesos por función y el alcance de VCDS para evaluar respuesta del pedal, asistencia de dirección, XDS y prestaciones.
+- Completada la ruta de Hill Start Assist. Añadidos F16 (temporizador de luneta) y F17 (candidato de pantalla de aceleración), pendientes de validación.
+
 ## 2026-12-01
 
 - Añadida guía avanzada en castellano para un Fabia III NJ Facelift de referencia (sin identificadores individuales).

@@ -20,6 +20,10 @@
 | F07 espejo ámbar con luz interior | BRISKODA | Espejos con indicadores y salidas con función disponible | Variable | Variable | No probado | C/E | Pendiente |
 | F13 descenso espejo marcha atrás | ANKK Fabia NJ, 2015; módulo ejemplo 5Q0 959 592 A | Espejo con memoria y canal door controller compatible; selector en R | Reportado en NJ 2015 | Desconocido | No probado | C; hardware preciso pero pre-FL | Pendiente |
 | F12 fan display in Auto | VAG-Coding, address 08 byte 8 bit 0 | Climatronic ECU; no climatización manual | Sin dato | Fabia NJ article | Desconocido | C | Pendiente |
+| F14 selector ESC | Manual Wirer y testimonio de Fabia 2017 en BRISKODA | ABS, software e interfaz compatibles con el modo | Reportado | Sin corroboración | No probado | C | Pendiente |
+| F15 registro de batería | Ross-Tech UDS y reportes Fabia III | Gateway con canales de gestión de batería | Reportado | Depende del Gateway | Verificar presencia de canales | C y documentación técnica UDS | Pendiente |
+| F16 temporizador luneta | Wirer NJ 2016, referencia PQ26 y catálogo BCM NJ | BCM que exponga mismo canal, unidad y escala | Reportado | Sin corroboración de funcionamiento | No probado | C | Pendiente |
+| F17 pantalla de aceleración | Captura de Wirer, cuadro 6V0 920 740 A | Etiqueta y pantalla compatibles | Etiqueta visible | Sin corroboración | No probado | E para la función, C para la etiqueta | Pendiente |
 
 ## Reglas para reclasificar
 
