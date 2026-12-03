@@ -1,6 +1,6 @@
 # Skoda Fabia III (NJ) — Offline VCDS tweak tutorials
 
-> Research companion in Spanish: [Advanced guide for a basic-trim 2021 Fabia NJ](Guia_Avanzada_VCDS_Fabia_NJ_MY2021.md). It documents compatibility evidence, source coverage, backup workflow and gaps. The catalog below remains a source-derived inventory; a listed procedure is not proof that the channel exists on every car.
+> Research companion in Spanish: [Advanced guide for a 2021 Fabia NJ](Guia_Avanzada_VCDS_Fabia_NJ_MY2021.md). It documents compatibility evidence, source coverage, backup workflow and gaps. The catalog below remains a source-derived inventory; a listed procedure is not proof that the channel exists on every car.
 
 **Model:** Fabia III (NJ), 2014–2021. Use the clickable contents to jump to any of the 61 original tweaks or 13 forum findings below. The newer VAG-Coding Climatronic item is also included in the additional findings.
 
