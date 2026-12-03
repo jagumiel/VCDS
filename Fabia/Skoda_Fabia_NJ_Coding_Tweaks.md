@@ -2,7 +2,7 @@
 
 > Research companion in Spanish: [Advanced guide for a 2021 Fabia NJ](Guia_Avanzada_VCDS_Fabia_NJ_MY2021.md). It documents compatibility evidence, source coverage, backup workflow and gaps. The catalog below remains a source-derived inventory; a listed procedure is not proof that the channel exists on every car.
 
-**Model:** Fabia III (NJ), 2014–2021. Use the clickable contents to jump to any of the 61 original tweaks or 13 forum findings below. The newer VAG-Coding Climatronic item is also included in the additional findings.
+**Model:** Fabia III (NJ), 2014–2021. Use the clickable contents to jump to any of the 61 original tweaks or 15 forum findings below. The newer VAG-Coding Climatronic item is also included in the additional findings.
 
 > Before coding, save a full VCDS Auto-Scan and original coding/adaptation values. Use stable voltage, ignition on and engine off. Availability depends on installed modules and equipment. Verify the channel shown by your own controller; never guess a value. Do not disable legally required lighting or safety features.
 
@@ -105,6 +105,8 @@
 - (F11) [Fog-lamp coding after retrofit](#forum-11) — Adds coding for fog lamps after hardware installation; this is a retrofit procedure, not a software-only tweak.
 - (F12) [Show Climatronic fan speed in Auto mode](#forum-12) — Displays blower speed in Auto mode on compatible Climatronic units (not manual air conditioning).
 - (F13) [Lower passenger mirror in reverse](#forum-13) — Tilts the passenger mirror down in reverse; requires compatible mirror position memory and equipment.
+- (F14) [Add selectable ESC Sport / ESC mode](#forum-14) — Community reports describe adding ESC Sport and possibly ESC Off to the vehicle’s ESC settings; the exact menu options and coding compatibility need checking on this car.
+- (F15) [Register a replacement battery](#forum-15) — Updates the battery-management data in the Gateway after battery replacement, if those adaptation channels are available.
 ## Tutorials
 
 ### 1. Activate “Green Score Monitor” mode {#tweak-01}
@@ -710,6 +712,28 @@ Channel naming varies with lamp/controller configuration. Verify every output an
 **What it does:** Tilts the passenger-side mirror down when reverse is selected so the driver can see the kerb. The source says the mirror selector must be set to `R`; it also requires the mirror position-memory function and a compatible infotainment setting.
 
 **VCDS path:** Controller 52 – Passenger Door → Coding – 07 → Long Coding Helper → Byte 4: enable Bit 2 (`Reverse Gear Mirror Dipping active`) and Bit 3 (`Position Memory for Reverse Gear Mirror Dipping active`). This is the procedure published for a 2015 Fabia NJ and illustrated with a `5Q0 959 592 A` module. It is not validated on facelift MY2021. Do not assume the bits or prerequisites match your door controller; check its own label and original coding first.
+
+[↑ Contents](#contents)
+
+#### Add selectable ESC Sport / ESC mode {#forum-14}
+
+**What it may do:** A Fabia III owner reports enabling settings that allow selection between Active, ESC Sport and ESC Off. A separate 2016 Fabia III coding guide describes two alternatives in Module 03 – ABS, Long Coding, Byte 22: `E7` for “ESC Sport + ASR off” or `E3` for “ESC Sport + ESC Off” (the guide gives `CB` as the original value). This makes a three-choice menu plausible for this Fabia, but remains community evidence rather than a confirmed procedure for this car.
+
+**ASR vs ESC:** ASR (traction control) limits drive-wheel spin during acceleration, mainly by reducing engine torque and, depending on the system, braking a slipping wheel. ESC (electronic stability control) compares the vehicle’s actual movement with the driver’s intended direction and can brake individual wheels and reduce engine torque to help correct a skid. Therefore, `ASR off` is not the same as `ESC off`: in the reported menu configuration, ASR can be disabled while ESC remains active; `ESC Sport` reduces stability-control intervention, while `ESC Off` disables it (and may also disable ASR, depending on the controller/menu variant).
+
+**Menu expectation:** This may expand the ESC choices currently shown in the car, but the sources do not establish that every Swing/menu version will display exactly a third option alongside the current On and Off choices. Depending on the coding variant, the extra choice may be ESC Sport, ASR Off, or ESC Off, and the behavior/menu labels can differ. Treat it as a candidate to inspect, not as a ready-to-apply instruction.
+
+**Compatibility check:** Before changing anything, save the original ABS coding and check the exact controller part number, software and Long Coding Helper labels. The user's scan showed Byte 22 = `CB` on an ESP9.0i controller; that matching default alone does not establish that `E7` or `E3` is supported on this MY2021 car. Other BRISKODA threads describe different coding families and interfaces: a Golf/Octavia example changes Byte 29 from `02` to `09` for a button/MFD/menu configuration, while Yeti examples use older ESP MK60EC1 coding and report module-specific rejection or behavior. Those values and procedures must not be transferred to the Fabia. An Octavia discussion also reports ESC/traction intervention returning above 60 mph, but does not establish a speed-threshold tweak for the Fabia. ESC/ASR settings alter stability-control intervention. Do not select ESC Off for normal road use; revert immediately if the controller rejects the coding or warning lamps/faults remain.
+
+[↑ Contents](#contents)
+
+#### Register a replacement battery {#forum-15}
+
+**What it does:** Updates the battery data used by the vehicle's energy-management/charging system after replacing the 12 V battery. A Fabia III owner reports doing this through OBDeleven; the equivalent controller path is generally Address 19 – CAN Gateway → Adaptation, but channel names and availability vary by controller/software.
+
+**Procedure:** Connect with VCDS or OBDeleven and open Address 19 – CAN Gateway → Adaptation. Locate the battery adaptation channels (OBDeleven groups them as `Battery Adaptations`). Enter the replacement battery's actual rated capacity (Ah), manufacturer, serial number and technology (`EFB`, `AGM`/`Fleece`, or `Wet`, as appropriate). Save each accepted value. Do not copy example values from forum posts. If replacing like-for-like, retain the correct capacity and technology and update the serial number as required by the controller; if capacity or chemistry changes, update those fields to match the fitted battery. Ross-Tech documents that UDS Gateway channel labels vary and can expose these fields individually.
+
+**When to do it:** Forum advice differs on whether registration is essential after an identical like-for-like replacement. It is particularly important to enter the correct chemistry and capacity when either changes; some Fabia owners recommend registering even a like-for-like battery to refresh the energy-management record. Confirm the new battery is the correct stop/start type for the vehicle. If Address 19 does not expose battery channels, do not guess another module or coding value.
 
 [↑ Contents](#contents)
 
