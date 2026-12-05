@@ -112,6 +112,16 @@
 
 ## Tutorials
 
+### Standard workflow for every coding change
+
+1. Park safely, apply the parking brake, switch the engine off and connect VCDS. Turn the ignition on without starting the engine. Use a regulated battery support supply for long sessions; do not code with low voltage.
+2. Save an Auto-Scan and save the original coding/adaptation values for the target controller. Change one function at a time and record the old value so it can be restored.
+3. Open the controller and menu named in the procedure. If the controller, channel, label, byte, or access code is not present or is rejected, stop. Do not substitute a similarly named value from another car.
+4. Enter a Security Access code only when that procedure specifies one. Then write the stated value and confirm the VCDS result.
+5. Close the controller, switch the ignition off for about 30 seconds, then on again. Check the function while parked, read faults in the affected controller and restore the saved value if the result is wrong.
+
+The article-specific procedures below use source-tested labels and values, but the original reports mostly concern earlier Fabia NJ configurations. They are not confirmed on every facelift or on this MY2021 car. Lighting changes must also comply with local road rules.
+
 ### 1. Activate “Green Score Monitor” mode {#tweak-01}
 
 **Purpose:** Adds the ECO MODE graph to MIB2 Amundsen/Bolero.
@@ -156,7 +166,7 @@
 
 **Purpose:** Selects a different startup logo for the Bolero radio.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** This is for MIB2 Bolero units only; it does not apply to the Swing MIB. With ignition on, open **5F – Information Electronics → Security Access – 16**, enter `20103`, then **Coding – 07 → Long Coding Helper → Byte 18**. Set the three logo bits as follows: Škoda `000`, RS `001`, L&K `011`, Monte Carlo `111`, Scout `010`, Greenline `100` (Bit 0, Bit 1, Bit 2 respectively; 1 = enabled). Write the coding, restart the MIB and check the startup logo. Save the original Byte 18 first. If Byte 18 or those bit labels are not available, stop.
 
 [↑ Contents](#contents)
 
@@ -164,7 +174,7 @@
 
 **Purpose:** Changes the vehicle graphic shown by Bolero/Amundsen/Columbus MIB2.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** The source procedure is for MIB2 and primarily for a retrofit. With ignition on, open **5F – Information Electronics → Security Access – 16**, enter `20103`, then **Coding – 07 → Long Coding Helper**. Set Byte 0–2 to the matching vehicle code: Fabia hatch `03 62 00`; Fabia Combi `03 62 02`. Save the three original bytes before writing. Restart the infotainment and check the vehicle graphic and related menus. If the unit does not expose these bytes or it is not MIB2, do not apply the code. This procedure is not a way to add RS/Monte Carlo graphics to Swing MIB.
 
 [↑ Contents](#contents)
 
@@ -172,7 +182,7 @@
 
 **Purpose:** Removes/disables the AM band in the radio interface.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** With ignition on, open **5F – Information Electronics → Coding – 07 → Long Coding Helper → Byte 14**. Enable **Bit 1 (`AM_disable`)**, save the coding, restart the infotainment and confirm AM is absent while FM still works. Restore the original bit to bring AM back. No Security Access is specified by the source. If Byte 14/Bit 1 is not labelled accordingly, stop.
 
 [↑ Contents](#contents)
 
@@ -180,7 +190,7 @@
 
 **Purpose:** Removes/disables MirrorLink from MIB SmartLink.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** With ignition on, open **5F – Information Electronics → Security Access – 16**, enter `20103`, then **Adaptation – 10**. Select `Vehicle configuration-Mirror_link` and change its value to `Disabled`. Save and restart the MIB; check SmartLink. To restore MirrorLink, return the channel to its recorded original value. This removes the MirrorLink option; it does not activate Android Auto or change a Swing MIB into a compatible SmartLink unit.
 
 [↑ Contents](#contents)
 
@@ -188,7 +198,7 @@
 
 **Purpose:** Enables CarPlay via a compatible MIB2 USB port after SmartLink activation and USB/cable retrofit.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** This retrofit procedure requires a compatible MIB2, activated SmartLink, and the specified USB data port/cable (the source gives port `5Q0 035 726 E`; physical connector pinning may need modification). With ignition on, open **5F → Coding – 07 → Long Coding Helper → Byte 19**, enable Bits 6 and 7 (`C0 USB Configuration: USB and iPhone Functionality`) and save. Optional second step: **5F → Security Access – 16 → `20103` → Adaptation – 10**, select `Interface for external media activation – connection 1`, set `activated`, save. Restart the MIB by holding Power until it reboots, then test with a data-capable USB cable. Do not use this on Swing MIB or without the compatible USB hardware.
 
 [↑ Contents](#contents)
 
@@ -196,7 +206,7 @@
 
 **Purpose:** Locks or unlocks the infotainment CD/DVD eject control.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** With ignition on, open **5F – Information Electronics → Adaptation – 10**. Search for `Ejector lock`, `Auswurfssperre` or `CD Eject Button`. Set the channel to `Active` to lock the eject control, or `Off` to restore normal operation, then save. No access code is specified. This only applies to a unit with a CD/DVD mechanism and an exposed channel.
 
 [↑ Contents](#contents)
 
@@ -204,7 +214,7 @@
 
 **Purpose:** Adjusts hands-free microphone level.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** With ignition on, open **5F – Information Electronics → Security Access – 16**, enter `20103`, then **Adaptation – 10**. Select `Microphone sensitivity` or `Mikrofonempfindlichkeit`; read and record the current value in dB, choose a small adjustment from the values offered, and save. Test a hands-free call while parked and ask the other party about clarity/noise. Restore the recorded value if clipping or low volume results. If no such channel exists, stop.
 
 [↑ Contents](#contents)
 
@@ -220,7 +230,7 @@
 
 **Purpose:** Uses the fog lamps for Coming Home/Leaving Home.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** With ignition on, open **09 – Central Electrics → Security Access – 16**, enter `31347`, then **Adaptation – 10**. Select `Comfort illumination-Coming Home Leuchten` and set it to `Fog light`. Save. Check that the car has fog lamps and that Coming/Leaving Home is already enabled; test only while parked. If the channel is absent, do not use the multi-channel LED/Xenon procedure in tweak 15 as a substitute.
 
 [↑ Contents](#contents)
 
@@ -228,7 +238,7 @@
 
 **Purpose:** Adds fog lamps alongside LED/Xenon lighting for Coming Home/Leaving Home; source warns that several coding lines are involved.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** This source recipe uses five changes in **09 – Central Electrics → Security Access – 16 (`31347`) → Adaptation – 10**. First set `Comfort illumination-Coming Home Leuchten` to `Low Beam`. Then set `Leuchte 12NL LB45-Lichtfunktion E 12` = `Coming Home oder Leaving home Aktiv`, `Leuchte 12NL LB45-Dimmwert EF 12` = `100`, `Leuchte 13NL RB5-Lichtfunktion E 13` = `Coming Home oder Leaving home Aktiv`, and `Leuchte 13NL RB5-Dimmwert EF 13` = `100`. Save each channel and verify labels/installed lamp type before changing. If any channel differs or the car lacks the listed lamp outputs, stop; restore each original value if the lighting behaves unexpectedly.
 
 [↑ Contents](#contents)
 
@@ -236,7 +246,7 @@
 
 **Purpose:** Activates Coming Home automatically without a headlight-flash action.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** With ignition on, open **09 – Central Electrics → Security Access – 16**, enter `31347`, then **Adaptation – 10**. Select `Comfort illumination-Coming Home Status`, change the value to `automatic`, and save. Test Coming Home after switching off the car. This changes activation behavior; it does not add the lighting hardware or light sensor.
 
 [↑ Contents](#contents)
 
@@ -244,7 +254,7 @@
 
 **Purpose:** Triggers Coming Home when the driver’s door is opened instead of when the key is removed.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** With ignition on, open **09 – Central Electrics → Security Access – 16**, enter `31347`, then **Adaptation – 10**. Select `Comfort illumination-Coming Home Einschaltereignis` and set `Driver door`; save and test by opening the driver’s door after a normal shutdown. If that event option is unavailable, retain the original value.
 
 [↑ Contents](#contents)
 
@@ -252,7 +262,7 @@
 
 **Purpose:** Uses fog lamps as cornering lights.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** This source procedure uses six adaptations in **09 – Central Electrics → Security Access – 16 (`31347`) → Adaptation – 10**. Set `Leuchte12NL LB45-Lichtfunktion D 12` = `Abbiegelicht links`, `Leuchte12NL LB45-Dimmwert CD 12` = `100` for halogen or `127` for LED, and `Leuchte12NL LB45-Dimming Direction CD 12` = `maximize`. Repeat for right side: `Leuchte13NL RB5-Lichtfunktion D 13` = `Abbiegelicht rechts`, `Leuchte13NL RB5-Dimmwert CD 13` = `100` for halogen or `127` for LED, and `Leuchte13NL RB5-Dimming Direction CD 13` = `maximize`. Only do this if those fog-lamp channels and lamp types match your car. Save originals and verify each side while stationary; stop if labels differ.
 
 [↑ Contents](#contents)
 
@@ -260,7 +270,7 @@
 
 **Purpose:** Lights the corresponding side when its turn signal is activated.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** With ignition on, open **09 – Central Electrics → Security Access – 16**, enter `31347`, then **Adaptation – 10**. Select `static AFS Light-Vorschrift` and set `FMVSS 517108`; save. The source does not establish that this creates cornering light capability on every headlamp/BCM combination. Confirm the lighting is legal and test at low speed in a safe, stationary test area; restore the recorded value if the lamps act incorrectly.
 
 [↑ Contents](#contents)
 
@@ -268,7 +278,7 @@
 
 **Purpose:** Switches DRLs off when the handbrake is applied.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** With ignition on, open **09 – Central Electrics → Security Access – 16**, enter `31347`, then **Adaptation – 10**. Select `Daytime running lights-Tagfahrlicht Dauerfahrlicht bei Handbremse abschalten` and set `active`; save. Verify the DRLs go off with the parking brake applied and come on again when released. If the channel is absent, stop.
 
 [↑ Contents](#contents)
 
@@ -276,7 +286,7 @@
 
 **Purpose:** Adds a display setting to enable/disable DRLs on supported infotainment. The source explicitly says to check local regulations and inspection requirements.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** First check local regulations, because the menu can let the driver turn off required daytime lights. With ignition on, open **09 – Central Electrics → Security Access – 16**, enter `31347`, then **Adaptation – 10**. Select `Daytime running lights—Tagfahrlicht—Activation possible via BAP or control sequence`, set `active` and save. Restart the infotainment and check the DRL option in its vehicle-lighting menu. This report is for Amundsen/Columbus; do not assume the menu is available on Swing.
 
 [↑ Contents](#contents)
 
@@ -284,7 +294,7 @@
 
 **Purpose:** Flashes brake/indicator lights during emergency braking.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** With ignition on, open **09 – Central Electrics → Security Access – 16**, enter `31347`, then **Adaptation – 10**. Select `Aussenlicht_Blinker – Emergency alert blinken` and set `Active`; save. The source lists an alternative long-coding path at **09 → Coding – 07 → Long Coding Helper → Byte 16**, Bits 1 (brake lamps) and 2 (indicators), but do not use both methods. Check the local legal requirements and do not test emergency flashing on public roads.
 
 [↑ Contents](#contents)
 
@@ -292,7 +302,7 @@
 
 **Purpose:** Allows fog lamps to operate together with high beam.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** On vehicles with the source’s fog-lamp outputs, open **09 – Central Electrics → Security Access – 16**, enter `31347`, then **Adaptation – 10**. Set `Leuchte12NL LB45-Lichtfunktion B 12` = `Lichthupe generell` and `Leuchte13NL RB5-Lichtfunktion B 13` = `Lichthupe generell`; save both. If cornering-light or fog-DRL coding already uses these channels, the source warns additional lines are needed. Do not overwrite an existing function; restore the original channel if high-beam flash or fog-lamp behavior changes unexpectedly.
 
 [↑ Contents](#contents)
 
@@ -300,7 +310,7 @@
 
 **Purpose:** Turns on rear lights together with daytime running lights (Scandinavian DRL behavior).
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** Simpler method, reported for all tail-lamp types: **09 – Central Electrics → Security Access – 16 (`31347`) → Adaptation – 10**, select `Daytime running lights—Tagfahrlicht—Dauerfahrlicht activated in addition to parking lights`, set `active`, and save. This may also illuminate the instrument panel. The alternative method is specific to halogen tail lamps and uses eight separate `Leuchte20BR`–`Leuchte21BR` output adaptations; do not apply that method to LED lamps or without matching the lamp channels. Verify rear and dashboard lights while parked.
 
 [↑ Contents](#contents)
 
@@ -308,7 +318,7 @@
 
 **Purpose:** Uses fog lights as daytime running lights.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** With ignition on, open **09 – Central Electrics → Security Access – 16**, enter `31347`, then **Adaptation – 10**. Set `Leuchte12NL LB45-Lichtfunktion B 12` = `Daytime running lights` and `Leuchte13NL RB5-Lichtfunktion B 13` = `Daytime running lights`; save. This assigns the fog-light outputs as DRLs and is only suitable if those exact channels correspond to factory fog lamps. Check local lighting rules and confirm normal fog-light operation remains correct.
 
 [↑ Contents](#contents)
 
@@ -316,7 +326,7 @@
 
 **Purpose:** Configures US-style indicator behavior; source notes multiple coding lines.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** This is a multi-channel lighting change. With ignition on, open **09 – Central Electrics → Security Access – 16 (`31347`) → Adaptation – 10**. Front left `Leuchte 0 BLK VL B36-Lichtfunktion C 0` and front right `Leuchte1BLK VRB20-Lichtfunktion C 1` = `Standlicht allgemein (Schlusslicht; Positionslicht; Begrenzungslicht)`. Optional DRL combination: set each matching `Lichtfunktion D 0/D 1` to `Daytime running lights`. Set each `Dimmwert CD 0/CD 1` between `0` and `100` (source default 30). Do not apply the source's extra dark-phase channels unless you specifically intend indicators to extinguish during the signal. Check that indicator color, brightness and flash behavior meet local rules. Save each original value and abort if the channel labels differ.
 
 [↑ Contents](#contents)
 
@@ -332,7 +342,7 @@
 
 **Purpose:** Locks doors automatically from approximately 15 km/h.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** With ignition on, open **09 – Central Electrics → Coding – 07 → Long Coding Helper → module 0 → Byte 0**. Enable **Bit 4**, labelled `Auto-Lock (Automatic Locking above 15 km/h)`, then save. Check the doors lock only after the car starts moving and all doors can still be unlocked normally. If the bit label differs, stop.
 
 [↑ Contents](#contents)
 
@@ -356,7 +366,7 @@
 
 **Purpose:** Unlocks doors when the DSG selector is moved to Park.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** This source recipe is for DSG vehicles and uses the NAR-market channel. With ignition on, open **09 – Central Electrics → Security Access – 16**, enter `31347`, then **Adaptation – 10**. Select `Access control – Autounlock NAR`, set `active`, and save. Confirm the car is stationary and in P before checking that the locks release. Do not apply to a manual transmission or assume the NAR channel is appropriate for the EU Fabia; if absent, leave unchanged.
 
 [↑ Contents](#contents)
 
@@ -364,7 +374,7 @@
 
 **Purpose:** Closes windows when locking and adds a door-settings menu option on supported vehicles.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** Requires compatible window controllers and one-touch window operation. With ignition on, open **09 – Central Electrics → Security Access – 16**, enter `31347`, then **Adaptation – 10**. Set `ZV Komfort Fensterheber – Komfortschliessen Brasilien` = `active` and `ZV Komfort Fensterheber – BAP Komfortschliessen Brasilien` = `active`; save both. Check for the door/infotainment menu option, then test remote close while standing beside the car, keeping people and objects clear. Restore the old values if operation is unexpected.
 
 [↑ Contents](#contents)
 
@@ -396,7 +406,7 @@
 
 **Purpose:** Pairs a remote control with central locking; read the article warning and ensure all intended remotes are available.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** Source procedure for a conventional remote key only. It does **not** pair an immobilizer/transponder key and does not apply to KESSY/Address 05. With ignition on and all existing/new remotes present, open **09 – Central Electrics → Adaptation – 10 → Channel 01 (`Remote Control Adaptation`)**. Enter the total number of remotes to retain, press **Test**, then **Save**. Within 15 seconds, press Unlock on each remote for at least one second; hazard lamps confirm each. Program every remote in the same session, up to seven. If the channel is unavailable or Test/Save is disabled, stop and use the correct workshop procedure.
 
 [↑ Contents](#contents)
 
@@ -404,7 +414,7 @@
 
 **Purpose:** Resets remotes paired to the vehicle; source warns that all remotes will be affected.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** Destructive reset: it erases every paired remote. Do not do this unless all remotes are available for immediate re-pairing. Does not apply to KESSY/Address 05. With ignition on, open **09 – Central Electrics → Adaptation – 10 → Channel 00**, set the value to `0`, then save. Immediately program all remotes using tweak 36. If you cannot complete pairing in the same session, do not perform this reset.
 
 [↑ Contents](#contents)
 
@@ -428,7 +438,7 @@
 
 **Purpose:** Changes rear-wiper behavior when reverse is selected.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** With ignition on, open **09 – Central Electrics → Security Access – 16**, enter `31347`, then **Adaptation – 10**. Select `Rear Window Wiper-Traenenwischen Heck`; set `not active` to disable the rear wipe when reverse is selected, or `active` to restore it, then save. The source also gives **09 → Coding – 07 → Long Coding Helper → Byte 14 → Bit 3**, `Comfort Function for Rear Wiper active`, as an alternative. Use one method only and only if the channel/bit label matches. Check operation while parked.
 
 [↑ Contents](#contents)
 
@@ -484,7 +494,7 @@
 
 **Purpose:** Disables Start/Stop through coding; the exact coding lines depend on vehicle configuration.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** The source states that its Start/Stop methods no longer work on gateway reference `AA` after 2019, so this is not recommended for a MY2021 Fabia unless the exact gateway dataset is confirmed. If (and only if) the controller exposes the channel and a technician confirms applicability, open **19 – CAN Gateway → Adaptation – 10 → `Start/Stop voltage limit`** and set `12` (published default `7.6 V`). Another published method sets both `Start/Stopp Auntemperaturvorgabe-Minimaltemperatur` and `...Maximaltemperatur` to `50`; it alters temperature thresholds and is not recommended. Do not write either value on this MY2021 car without verifying the exact gateway. Prefer the factory Start/Stop switch.
 
 [↑ Contents](#contents)
 
@@ -524,7 +534,7 @@
 
 **Purpose:** Disables the warning triggered by opening a door with ignition on (source describes selector position P).
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** With ignition on, open **17 – Instruments → Adaptation – 10**. Select `Ignition active message` / `Message ignition active trigger`, then set the value to `tbd`, `No display` or `Aucun affichage` as offered and save. Confirm the warning no longer appears when opening a door with ignition on. This suppresses a reminder; it does not change gear interlocks. Restore the original value to re-enable it.
 
 [↑ Contents](#contents)
 
@@ -532,7 +542,7 @@
 
 **Purpose:** Disables the beep when reverse is selected or parking aid is activated manually.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** With ignition on, open **10 – Parking Assistance → Security Access – 16**, enter `71679`, then **Adaptation – 10**. Select `Park assist activation tone` / `Tonalité d’activation de l’aide au stationnement` / `Aktivierungston für Einparkhilfe`, set `Off`, and save. Test the parking aid carefully while stationary. This mutes the activation tone only; it does not disable obstacle warnings. If you want the warning tones retained, do not apply this tweak.
 
 [↑ Contents](#contents)
 
@@ -548,7 +558,7 @@
 
 **Purpose:** Enables/disables horn operation with ignition off.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** With ignition on, open **09 – Central Electrics → Security Access – 16**, enter `31347`, then **Adaptation – 10**. Select `Additional Functions – Signalhorn ohne KL 15`; choose `not active` to disable the horn with ignition off, or `active` to restore it, then save. Verify only while parked and without sounding the horn unnecessarily. If the channel is absent, stop.
 
 [↑ Contents](#contents)
 
@@ -556,7 +566,7 @@
 
 **Purpose:** Prevents audio volume reduction when reverse/parking aid is active.
 
-**Procedure:** Connect VCDS with ignition off, then switch ignition on. Select the relevant controller and use the exact function-specific values documented here; if the controller does not show the listed channel, do not guess. Save, cycle ignition, test while stationary and scan for faults.
+**Procedure:** With ignition on, open **10 – Parking Assistance → Security Access – 16**, enter `71679`, then **Adaptation – 10**. Select `Audio Attenuation Request` / `Demande réduction audio` / `Anforderung Audioabsenkung`, set `Off`, and save. Check the infotainment volume with the parking sensors active at standstill. This prevents automatic audio ducking; confirm parking warnings remain audible enough, or restore the original value.
 
 [↑ Contents](#contents)
 
@@ -602,7 +612,7 @@
 
 ### Additional community findings: BRISKODA and other sources
 
-These entries were not present as distinct options in the original 61-item VAG Coding list. They are community-reported and may depend on lamp hardware, control-unit dataset, market and trim. Back up coding first and test each change individually.
+These entries were not present as distinct options in the original 61-item VAG Coding list. They are community-reported and may depend on lamp hardware, control-unit dataset, market and trim. The standard workflow above applies to these entries too: record the original values, apply one change at a time, and restore them if the result is unexpected. A procedure based on a different model year or market is a candidate until the exact labels and hardware are confirmed on the car.
 
 #### Key-left-in-ignition chime {#forum-01}
 

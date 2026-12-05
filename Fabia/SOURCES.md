@@ -1,6 +1,6 @@
 # SOURCES — Fabia NJ VCDS guide
 
-Audit date: 2026-12-01. `Reviewed` means the relevant page/post was opened and its accessible text inspected; it does not mean every linked page, image, reply, or attachment was independently validated. Community instructions are attributed to their authors, not presented as manufacturer procedures.
+Audit date: 2026-12-05. `Reviewed` means the relevant page/post was opened and its accessible text inspected; it does not mean every linked page, image, reply, or attachment was independently validated. Community instructions are attributed to their authors, not presented as manufacturer procedures.
 
 | Source | Area/relevance | Review state | Finding / limitation |
 |---|---|---|---|
@@ -45,6 +45,12 @@ Audit date: 2026-12-01. `Reviewed` means the relevant page/post was opened and i
 | [Ross-Tech VCDS tour](https://www.ross-tech.com/vcds/tour/) | Tool documentation | Partial | Used specific Auto-Scan, adaptation, maps and SFD pages listed above; not a full tour audit. |
 
 ## Search and exclusion notes
+
+### Procedural audit of the original 61 tweaks (2026-12-05)
+
+Re-opened the [VAG-Coding Fabia NJ index](https://www.vag-coding.net/skoda/fabia-nj/) and the individual articles used for the original catalog. Recovered specific paths and values for the MIB items, Coming/Leaving Home, cornering and DRL lighting, vehicle locking, Start/Stop, parking-assist sounds, remote pairing, and cluster displays. The catalog now places a shared backup/write/restart/check/rollback workflow before the 61 procedures and replaces generic filler with source-specific instructions where the article exposed a channel or value.
+
+This remains a source transcription, not proof for the MY2021 car. Some procedures are for MIB2 Bolero/Amundsen/Columbus and do not apply to Swing MIB; others require DSG, NAR market settings, particular lamps, or hardware. Several articles provide no safe exact VCDS recipe for all variants. Those entries now say when to stop instead of implying universal compatibility. The Start/Stop article itself says its methods may not work on post-2019 gateway reference `AA`; no MY2021 deactivation is recommended here. Remote-control programming is explicitly limited to conventional RF remotes and excludes immobilizer pairing and KESSY.
 
 ### Revisión de diagnóstico y dinámica (2026-12-03)
 

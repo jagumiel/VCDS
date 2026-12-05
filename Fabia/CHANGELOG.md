@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-05
+
+- Audited the procedures across the 61 original tweaks against their linked VAG-Coding articles and added a shared backup, write, restart, test, and rollback workflow.
+- Replaced generic filler with specific controller paths, channel names, values, and access codes where the sources provide them; explicitly marked equipment, market, model-year, Swing/MIB, and safety limits.
+- Added stop conditions where a source does not establish a safe procedure for later Fabia NJ configurations.
+
 ## 2026-12-03
 
 - Ampliada la guía MY2021 con lectura y exportación de datos del DKLD, interpretación de aceite, temperaturas, indicios de desgaste y operaciones de mantenimiento.

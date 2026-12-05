@@ -5,7 +5,7 @@ This folder contains the Fabia III coding-tweak inventory and its supporting res
 ## Documents
 
 - [Advanced VCDS guide and section summary](Guia_Avanzada_VCDS_Fabia_NJ_MY2021.md) — Spanish guide to compatibility, DKLD live data, oil and wear checks, maintenance and driving adjustments.
-- [Offline tweak catalog](Skoda_Fabia_NJ_Coding_Tweaks.md) — English procedures with an internal clickable index for the 61 original tweaks and additional community findings.
+- [Offline tweak catalog](Skoda_Fabia_NJ_Coding_Tweaks.md) — English procedures with an internal clickable index, shared backup and rollback workflow, and equipment-specific stop conditions for the 61 original tweaks and additional community findings.
 - [Compatibility matrix](COMPATIBILITY.md) — evidence and prerequisites by tweak group.
 - [Source register](SOURCES.md) — reviewed sources and research limitations.
 - [Validation template](VALIDATION.md) — blank record for future per-vehicle tests.
