@@ -5,7 +5,7 @@ This repository organizes research, VCDS coding notes, and validation records by
 ## Vehicle folders
 
 - [Fabia](Fabia/README.md) — Škoda Fabia III (NJ): tweak catalog, compatibility research, sources, and validation template.
-- [Octavia](Octavia/) — workspace for Škoda Octavia documentation.
+- [Octavia](Octavia/README.md) — workspace for Škoda Octavia documentation and retrofit research.
 
 ## Privacy and diagnostic files
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-11
+
+- Added a Fabia III retrofit shortlist from Wirer, separating hardware projects from coding tweaks and noting Swing MIB, equipment, wiring, safety, and calibration constraints.
+- Added an Octavia folder README and a separate Wirer retrofit shortlist. It is explicitly scoped to Octavia III Combi examples because the Octavia generation and equipment are not yet documented.
+- Added Wirer retrofit articles to the research set; summaries link to the original author rather than reproducing full instructions.
+
 ## 2026-12-05
 
 - Audited the procedures across the 61 original tweaks against their linked VAG-Coding articles and added a shared backup, write, restart, test, and rollback workflow.

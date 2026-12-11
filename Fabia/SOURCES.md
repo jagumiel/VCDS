@@ -1,6 +1,6 @@
 # SOURCES — Fabia NJ VCDS guide
 
-Audit date: 2026-12-05. `Reviewed` means the relevant page/post was opened and its accessible text inspected; it does not mean every linked page, image, reply, or attachment was independently validated. Community instructions are attributed to their authors, not presented as manufacturer procedures.
+Audit date: 2026-12-11. `Reviewed` means the relevant page/post was opened and its accessible text inspected; it does not mean every linked page, image, reply, or attachment was independently validated. Community instructions are attributed to their authors, not presented as manufacturer procedures.
 
 | Source | Area/relevance | Review state | Finding / limitation |
 |---|---|---|---|
@@ -17,6 +17,10 @@ Audit date: 2026-12-05. `Reviewed` means the relevant page/post was opened and i
 | [Caradisiac OBDeleven codings, page 3](https://forum-auto.caradisiac.com/topic/71863-obd-eleven-vos-codings/page/3/) | HVAC and user codings | Reviewed: relevant thread excerpts | User says HVAC settings are grouped differently in Fabia than Golf; warns against assuming another VAG model's coding. Not a complete new procedure. |
 | [FabiaClub VAG coding index](https://www.fabiaclub.pl/forum-pl/viewtopic.php?f=2&t=8136) | Polish coding archive | Reviewed: first page (2009) | Thread concerns earlier Fabia generations (posts identify 2000s cars); not relevant evidence for Fabia III NJ. |
 | [Wirer 2.2 landing page](https://wirer.sk/vcds2-2/) | Fabia III VCDS guide | Reviewed: article/changelog and links | Page changelog mentions several corrections/additions: progressive interior lighting, ECO tips, parking lamp brightness, etc. Linked manual exceeded web reader size limit, so complete extraction not achieved. Author asks users not to redistribute manual; link to original only. |
+| [Wirer Fabia III change log](https://wirer.sk/f3zmeny/) | Fabia III owner retrofit/change index | Reviewed: current index | The author's reference car is a Fabia III Combi 2016. Index links retrofit reports including rear electric windows, heated seats, BSD/RTA, front PDC, FLA, rain/light sensor, Swing+ to Amundsen, camera, alarm, lighting and body changes. These are leads, not proof for the facelift MY2021 car. See `Retrofit_Candidates_Wirer.md`. |
+| [Wirer Fabia retrofit reports](https://wirer.sk/f3_okna/) | Hardware retrofit examples | Reviewed: selected individual pages | Opened reports include rear electric windows, BSD/RTA and Swing+ to Amundsen; they describe multi-part hardware/wiring/coding projects. Summaries are in `Retrofit_Candidates_Wirer.md`; source procedures are not reproduced. |
+| [Wirer Octavia III change log](https://wirer.sk/o3_zmeny/) | Octavia retrofit/change index | Reviewed: index and selected pages | The reference vehicle is an Octavia III Combi 2017. Includes camera PR-KA2, ASR/SET buttons, lighting/interior and other projects. The user's Octavia generation is unknown, so these are explicitly scoped candidates only. See `../Octavia/Retrofit_Candidates_Wirer.md`. |
+| [Wirer Octavia III ASR/SET buttons](https://wirer.sk/o3_stredove-asr-set/) and [high camera PR-KA2](https://wirer.sk/o3_kamera-cuvacia-ka2/) | Octavia III retrofit examples | Reviewed: individual pages | The ASR button project includes wiring to ABS; the high camera includes integration/calibration requirements. Neither is a coding-only change or transferable to other generations without checking. |
 | [Wirer 2.1 landing page](https://wirer.sk/vcds2-1/) | Fabia III 2016 manual | Reviewed: landing page and search-extracted PDF material | Based on 2016 car; useful for leads, not proof for facelift MY2021. Extracted sample module identifies a 6C0 937 089 C BCM; this is not the target vehicle's reference. |
 | [Škoda Storyboard — revised Fabia production](https://www.skoda-storyboard.com/en/press-releases/production-of-revised-skoda-fabia-begins-in-mlada-boleslav/) | Official facelift context | Reviewed: official page | Supports facelift timing/context, not coding functionality. |
 | [Ross-Tech Auto-Scan tour](https://www.ross-tech.com/vcds/tour/autoscan.php) | Official VCDS documentation | Reviewed | Auto-Scan reports module identity and relevant HW/SW/ROD/label data; save results for records. |
@@ -73,6 +77,6 @@ Searches covered English, French and German combinations of Fabia NJ/FL/MY2021, 
 ## Follow-up priorities
 
 1. Review exact individual VAG-Coding procedures and image channels, noting tool, model year and source author.
-2. Recover/readable copy of Wirer 2.2 by normal browser access and summarize only facts, linking to author's page.
+2. Continue reviewing Wirer 2.2 and individual retrofit reports as needed; the manual is not fully extracted, and reported retrofits still require vehicle-specific compatibility checks.
 3. Review SkodaCommunity pages 26/30 and FabiaClub/Caradisiac threads when accessible; attach source date and author.
 4. Compare every candidate against the actual MY2021 Auto-Scan, channel map, and installed equipment before upgrading its evidence grade.
