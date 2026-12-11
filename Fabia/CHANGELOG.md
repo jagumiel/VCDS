@@ -2,6 +2,7 @@
 
 ## 2026-12-11
 
+- Expanded the Wirer catalog to all 114 Fabia III archive posts, with verified direct article links and summaries of coding, hardware, repairs and other DIY work. Added direct links to the engine bay lighting project and all eight pages of the facelift Bi-LED installation.
 - Added a Fabia III retrofit shortlist from Wirer, separating hardware projects from coding tweaks and noting Swing MIB, equipment, wiring, safety, and calibration constraints.
 - Added an Octavia folder README and a separate Wirer retrofit shortlist. It is explicitly scoped to Octavia III Combi examples because the Octavia generation and equipment are not yet documented.
 - Added Wirer retrofit articles to the research set; summaries link to the original author rather than reproducing full instructions.
