@@ -40,6 +40,8 @@ El catálogo detallado anterior mantiene fichas enlazables con anclas internas; 
 | Climatización | velocidad del ventilador en modo Auto (requiere Climatronic) | [Ficha nueva](#hallazgo-nuevo-pantalla-de-ventilador-en-auto) |
 | Diagnóstico y mantenimiento | Aceite, refrigerante, batería, encendido, combustible, turbo y filtro de partículas de gasolina | [Lectura de datos en vivo](#lectura-de-datos-en-vivo) |
 
+[↑ Índice](#índice)
+
 ## Alcance y compatibilidad
 
 El Fabia III facelift se lanzó en 2018; el facelift siguió siendo NJ/PQ26. Las diferencias de faros, pilotos, BCM, cuadro, infotainment, climatización y datasets pueden cambiar los canales. Un MY2021 no debe tratarse como un Fabia IV (PJ/MQB-A0), ni un procedimiento 2015/2016 como prueba para un facelift.
@@ -57,6 +59,8 @@ La categoría genérica «Fabia NJ 2014–2021» no prueba que cada versión de 
 
 Ross-Tech indica que Auto-Scan da identificación del controlador, números HW/SW, componente, ASAM/ROD y datos de coding cuando se proporcionan; sus mapas permiten exportar adaptaciones/canales cuando el módulo y ROD son compatibles. MY2020/2021 puede incluir SFD en módulos concretos: se debe leer el estado del VCID en el Auto-Scan; no asumir que MY2021 está libre de protección ni buscar atajos para eludirla. [Auto-Scan](https://www.ross-tech.com/vcds/tour/autoscan.php), [mapas de módulos](https://wiki.ross-tech.com/wiki/index.php/Control_Module_Maps), [SFD](https://wiki.ross-tech.com/wiki/index.php/SFD).
 
+[↑ Índice](#índice)
+
 ## Preparación, copia y reversión
 
 1. Trabaja con una interfaz y una versión de VCDS compatibles; batería en buen estado y, si el trabajo se prolonga, fuente estabilizada apropiada. Estaciona el coche, freno aplicado y consumidores no necesarios apagados.
@@ -67,11 +71,15 @@ Ross-Tech indica que Auto-Scan da identificación del controlador, números HW/S
 6. Para revertir, restaura exactamente el valor registrado en esa unidad; después vuelve a leer DTC. No uses «canal 00» como mecanismo general de deshacer: su comportamiento no equivale a recuperar el valor previo de cada adaptación.
 7. No alteres ABS/ESC, airbag, frenos, emisiones, antirobo, calibraciones ni listas de instalación sin procedimiento oficial y conocimiento adecuado. No cambies valores PR/configuración de hardware para hacer creer a la red que un componente no existe.
 
+[↑ Índice](#índice)
+
 ## Niveles de evidencia
 
 Las letras A–F miden la evidencia de compatibilidad, no la facilidad o seguridad. Cada ficha debería llevar también estado de validación: **pendiente**, **probada en un coche con identificación publicada**, o **probada en esta unidad**. Por ahora esta última categoría está vacía.
 
 Varias fichas originales conservan una nota genérica pendiente de completar con pasos verificables. El inventario contiene 61 entradas originales y 17 incorporaciones comunitarias con distintos niveles de evidencia.
+
+[↑ Índice](#índice)
 
 ## Hallazgo nuevo: pantalla de ventilador en Auto
 
@@ -87,6 +95,8 @@ Varias fichas originales conservan una nota genérica pendiente de completar con
 
 La publicación no identifica referencias concretas de hardware/software ni demuestra funcionamiento en MY2021. No se ha encontrado corroboración independiente en fuentes primarias; por ello queda como candidato, no como tweak validado.
 
+[↑ Índice](#índice)
+
 ## Resultados de la revisión del foro Briskoda
 
 Se revisó el post principal completo accesible, publicado en 2021 y editado el 24 de julio de 2021. Contiene varias codificaciones adaptadas de otros usuarios y herramientas; no es una especificación oficial de Škoda. Las entradas nuevas que añade el borrador son: timbre de llave en contacto, sensibilidad de Auto Light, DRL que se atenúan con el intermitente, Coming/Leaving Home con DRL sin antinieblas, alternativa sin sensor de luz, atenuación de matrícula con portón abierto, luz ámbar de espejos con luz interior, trayectoria OPS, barrido de cortesía trasero, activación de Hill Hold y codificación de antinieblas tras retrofit. El nuevo punto 12 procede de la revisión VAG-Coding, y el punto 13 de la documentación ANKK-Vagcom para bajar el retrovisor al dar marcha atrás.
@@ -96,6 +106,8 @@ La lectura del hilo francés Caradisiac aportó además un testimonio de un Comb
 El hilo describe duplicados del catálogo existente: needle sweep, Lap Timer, cantidad para repostar, logo Bolero, menú de posición de servicio del limpiaparabrisas, bloqueo automático, intermitencias acústicas, recordatorio del cinturón, cornering, limpialuneta en marcha atrás y varias funciones CH/LH. La lectura cruzada de ANKK-Vagcom añade el descenso del espejo del pasajero en marcha atrás (hallazgo 13); su procedimiento data de 2015 y muestra un módulo de puerta concreto. Para Start/Stop el hilo propone un método alternativo que cambia la configuración declarada del Gateway/PR; se excluye como procedimiento recomendado, pues puede falsear el equipamiento instalado. También afirma que la apertura de ventanillas por pulsación prolongada no funciona en este diseño Fabia; existe un catálogo comercial que la contradice, así que permanece contradictoria y no recomendada.
 
 Todas las instrucciones del foro conservan el nivel de confianza limitado a la fuente comunitaria. En especial, el byte/bit de Hill Hold es inconsistente entre vehículos; una activación de aviso temporal no es prueba de que la función funcione correctamente. No ejecutar el procedimiento por esta guía.
+
+[↑ Índice](#índice)
 
 ## Funciones candidatas y exclusiones
 
@@ -108,13 +120,19 @@ Todas las instrucciones del foro conservan el nivel de confianza limitado a la f
 - **CarPlay, USB o MIB2:** dependen de unidad principal, licencias/activaciones, puertos y cableado; el coding por sí solo no garantiza disponibilidad.
 - **Opciones de iluminación:** dependen de la matriz de salidas del BCM y el tipo de lámpara. No copiar números `Leuchte` entre versiones sin cotejar mapas y carga.
 
+[↑ Índice](#índice)
+
 ## Límites de la investigación
 
 La auditoría y estado de cada fuente está en [SOURCES.md](SOURCES.md). Entre las limitaciones importantes: el hilo alemán SkodaCommunity en la página 30 devuelve 403; el manual Wirer 2.2 está en una página demasiado grande para extraer completo mediante el lector web; la categoría francesa actual enlaza procedimientos que cambian con el tiempo. Aunque se recibió un Auto-Scan, este no aporta mapas de canales ni verifica funcionalmente los tweaks. Los artículos de terceros y foros se citan como afirmaciones de esas fuentes, no como verificación en el vehículo.
 
+[↑ Índice](#índice)
+
 ## Qué datos faltan para validar el coche
 
 Para elevar una función a A, hacen falta: Auto-Scan VCDS completo (con VIN y matrícula eliminados antes de compartir), referencias SW/HW y componente de los módulos relevantes, ASAM/ROD, mapas de adaptación/canales y coding original, equipamiento pertinente, model year real y registro de una prueba funcional con DTC posterior. Los datos identificativos y números de serie se conservan fuera del repositorio y no se publican.
+
+[↑ Índice](#índice)
 
 ## Archivos complementarios
 
@@ -124,6 +142,8 @@ Para elevar una función a A, hacen falta: Auto-Scan VCDS completo (con VIN y ma
 - [Inventario CSV](tweaks.csv)
 - [Plantilla de validación por coche](VALIDATION.md)
 - [Catálogo original con tutoriales internos](Skoda_Fabia_NJ_Coding_Tweaks.md)
+
+[↑ Índice](#índice)
 
 ## Lectura de datos en vivo
 
@@ -135,6 +155,8 @@ Esta sección toma como referencia el 1.0 TSI **DKLD**, ECU `04C 906 025 AR`, y 
 4. Para inventariar qué ofrece tu coche, abre **Applications → Controller Channels Map**, selecciona una dirección (`01`, `17`, `19`, `03` o `44`) y exporta **Measuring Values** en CSV. Para conocer las opciones de configuración, exporta **Adaptations** por separado. Los mapas UDS requieren una interfaz compatible y el archivo ROD. Al compartirlos, elimina VIN, matrícula y números de serie del contenido y del nombre del fichero.
 
 [Ross-Tech — valores avanzados](https://www.ross-tech.com/vcds/tour/adv-meas-blocks.php) · [Ross-Tech — mapas de canales](https://wiki.ross-tech.com/wiki/index.php/Control_Module_Maps) · [Ross-Tech — acceso de seguridad](https://www.ross-tech.com/vcds/tour/securityaccess.php)
+
+[↑ Índice](#índice)
 
 ## Aceite y temperaturas
 
@@ -153,6 +175,8 @@ El [hilo de Ross-Tech sobre el nivel en pantalla](https://forums.ross-tech.com/i
 
 [Škoda Fabia NJ 07/2020 — manual del propietario](https://www.manualzz.com/doc/54184032/skoda-fabia--2020-07--owner-manual) · [Volkswagen SSP 539 — sensores EA211](https://esperformance.net/ssp/vw/SSP_539_DE.pdf#page=18) · [Volkswagen SSP 224 — cálculo del servicio](https://www.vag-technique.fr/ext_files/ssp/vw/SSP_224_Service_Interval_Extension_Basics_for_LongLife_Service.pdf#page=20) · [Ejemplo VAG de los IDE de nivel y temperatura](https://static.nhtsa.gov/odi/tsbs/2023/MC-10233327-0001.pdf#page=3) · [VAG Coding — temperatura en el cuadro NJ](https://www.vag-coding.net/skoda/fabia-nj/fabia-nj-oil-temperature-on-odb/)
 
+[↑ Índice](#índice)
+
 ## Estado y desgaste
 
 | Componente | Dónde mirar | Qué puedes concluir |
@@ -167,6 +191,8 @@ El [hilo de Ross-Tech sobre el nivel en pantalla](https://forums.ross-tech.com/i
 
 [Ross-Tech — diagnóstico de fallos de combustión](https://wiki.ross-tech.com/wiki/index.php/Misfire_Diagnosis) · [Ross-Tech — correcciones de mezcla](https://wiki.ross-tech.com/wiki/index.php/Fuel_Trim_Info) · [Ejemplo VAG de IDE de sobrealimentación](https://static.nhtsa.gov/odi/tsbs/2023/MC-10236984-0001.pdf#page=4) · [Škoda — motor y filtro de gasolina del facelift](https://www.skoda-storyboard.com/en/press-kits/design-and-technology-update-for-the-skoda-fabia/engines-efficient-and-nippy-petrol-engines-meet-the-strictest-emission-standards/) · [Škoda — manual NJ, filtro y neumáticos](https://www.manualzz.com/doc/54184032/skoda-fabia--2020-07--owner-manual)
 
+[↑ Índice](#índice)
+
 ## Mantenimiento con VCDS
 
 | Operación | Ruta y acceso | Cuándo usarla |
@@ -177,6 +203,8 @@ El [hilo de Ross-Tech sobre el nivel en pantalla](https://forums.ross-tech.com/i
 | Actuador del turbo V465 e inyectores | El índice técnico para `04C906025AR` lista ajuste del actuador y rutinas de adaptación tras sustitución de un inyector. Los IDs y códigos no se pudieron corroborar en la documentación pública para el DKLD. | Tras sustituir la pieza, confirma el procedimiento específico antes de iniciar el ajuste. Los códigos IMA/ISA de TDI no se aplican aquí. El catálogo de la ECU también lista rutinas genéricas que pueden no corresponder al hardware instalado. |
 
 [Ross-Tech — SRI](https://www.ross-tech.com/vcds/tour/sri-reset.php) · [Ross-Tech — batería](https://wiki.ross-tech.com/wiki/index.php/Battery_Replacement) · [Ross-Tech — mariposa](https://wiki.ross-tech.com/wiki/index.php/Throttle_Body_Alignment_%28TBA%29) · [Vis4VAG — índice de operaciones para la referencia de ECU](https://diagnostics.vis4vag.com/en/engines/uds-engines-by-part-number/a-7223-01-01-engine-ev-ecm10tfs01104c906025ar-003003/?pn=04C906025AR)
+
+[↑ Índice](#índice)
 
 ## Dinámica y potencia
 
@@ -196,6 +224,8 @@ Para investigar una pérdida de prestaciones, guarda dos CSV cortos en condicion
 
 [VAG Coding — XDS](https://www.vag-coding.net/skoda/fabia-nj/fabia-nj-electronic-differential-lock-xds/) · [Pedal](https://www.vag-coding.net/skoda/fabia-nj/fabia-nj-increase-gas-pedal-sensitivity/) · [Dirección](https://www.vag-coding.net/skoda/fabia-nj/fabia-nj-modifying-power-steering-hardness/) · [Hill Start Assist](https://www.vag-coding.net/skoda/fabia-nj/fabia-nj-hill-start-assist/) · [Secado de discos](https://www.vag-coding.net/skoda/fabia-nj/fabia-nj-brake-disc-drying/) · [Experiencia de un propietario](https://www.briskoda.net/forums/topic/515186-coding-questions/) · [Ross-Tech — límites de VCDS para reprogramar motor](https://wiki.ross-tech.com/wiki/index.php/VAG-COM-FAQ-1.12)
 
+[↑ Índice](#índice)
+
 ## Fuentes
 
 - [BRISKODA — Definitive VCDS / OBD11 / Carista list for Fabia III](https://www.briskoda.net/forums/topic/492377-the-definitive-vcds-obd11-carista-list-for-the-fabia-iii/) — lista comunitaria publicada en 2021.
@@ -205,3 +235,5 @@ Para investigar una pérdida de prestaciones, guarda dos CSV cortos en condicion
 - [Škoda Storyboard — producción del Fabia revisado](https://www.skoda-storyboard.com/en/press-releases/production-of-revised-skoda-fabia-begins-in-mlada-boleslav/) — fecha/contexto de facelift, no guía de coding.
 - [Ross-Tech — Auto-Scan](https://www.ross-tech.com/vcds/tour/autoscan.php), [Adaptation](https://www.ross-tech.com/vcds/tour/adaptation_screen.html), [Control Module Maps](https://wiki.ross-tech.com/wiki/index.php/Control_Module_Maps) y [SFD](https://wiki.ross-tech.com/wiki/index.php/SFD) — procedimiento y limitaciones de herramienta.
 - La lista extendida y las fuentes de acceso limitado constan en [SOURCES.md](SOURCES.md).
+
+[↑ Índice](#índice)

@@ -2,6 +2,8 @@
 
 This English index covers all 114 posts in Wirer's Fabia III archive. Most articles concern his 2016 pre-facelift Combi, originally an Ambition Plus with a 1.2 TSI. Some are experiments, plans or shared articles whose example car is identified below. Compatibility with the MY2021 Fabia and its Swing MIB remains unverified. [Fabia III archive](https://wirer.sk/category/fabia3/)
 
+## Contents
+
 - [Exterior, lighting and washers](#exterior-lighting-and-washers)
 - [Parking, driver assistance and electrics](#parking-driver-assistance-and-electrics)
 - [Infotainment, audio and connectivity](#infotainment-audio-and-connectivity)
@@ -35,6 +37,8 @@ This English index covers all 114 posts in Wirer's Fabia III archive. Most artic
 - **Monte Carlo tailgate spoiler.** Fitted the Combi spoiler and recorded the materials and result. [Monte Carlo spoiler](https://wirer.sk/f3_kridlo/)
 - **Sport exhaust tip.** Fitted a Škoda accessory exhaust finisher and photographed the finished look. [Exhaust tip](https://wirer.sk/f3_vyfuk/)
 
+[↑ Contents](#contents)
+
 ## Parking, driver assistance and electrics
 
 - **Rear parking sensors.** Fitted factory-style rear PDC, routed the controller loom and added bumper sensor mounts. [Rear PDC](https://wirer.sk/f3_pdc-zadok/)
@@ -56,6 +60,8 @@ This English index covers all 114 posts in Wirer's Fabia III archive. Most artic
 - **Start/Stop button automation.** The author made an Arduino and relay module that emulates a press of the Start/Stop button and retains manual button operation. [Start/Stop project](https://wirer.sk/f3_ss-modul/)
 - **Cruise control retrofit.** Documents the stalk swap, equipment, vehicle-specific activation and final checks. [Cruise control](https://wirer.sk/f3_tempomat/)
 
+[↑ Contents](#contents)
+
 ## Infotainment, audio and connectivity
 
 - **Swing to Bluetooth Swing.** The author's first radio swap adds Bluetooth and documents what went wrong during installation. [Bluetooth Swing](https://wirer.sk/swing_bt/)
@@ -70,6 +76,8 @@ This English index covers all 114 posts in Wirer's Fabia III archive. Most artic
 - **Wireless charging.** Guest contributor Honza made a wireless charger to fit the Fabia interior and tested it with his phone. [Wireless charger](https://wirer.sk/f3_nabijacka/)
 - **SmartGate.** Retrofitted the separate vehicle data module and described its physical installation. [SmartGate](https://wirer.sk/f3_smartgate/)
 - **Gloss Swing surround.** Removed and refinished the original matte radio surround. [Gloss radio trim](https://wirer.sk/zmena-oramovania-radia-swing-z-matneho-na-leskle/)
+
+[↑ Contents](#contents)
 
 ## Cabin, seats, controls and keys
 
@@ -86,6 +94,8 @@ This English index covers all 114 posts in Wirer's Fabia III archive. Most artic
 - **Chrome gear lever surround.** Swapped the black surround of the shift gaiter for chrome. [Chrome gear lever trim](https://wirer.sk/f3_paka-chrom/)
 - **Pen holder and ticket holder.** Added a Mercedes pen clip and a passenger-side holder for parking tickets or permits. [Pen clip](https://wirer.sk/f3_drziak-pero/) · [Ticket holder](https://wirer.sk/f3_drziak-listka/)
 - **Key fob repairs and trim.** Replaced worn buttons and swapped in chrome shell pieces. A related project repackages a working KESSY key into a different style shell and is shared with Octavia. [Fob buttons](https://wirer.sk/f3_kluc-tlacidla/) · [Chrome shell pieces](https://wirer.sk/f3_kluc-chrom/) · [KESSY shell conversion](https://wirer.sk/o3-kluc-kessy/)
+
+[↑ Contents](#contents)
 
 ## Interior lighting and instruments
 
@@ -105,6 +115,8 @@ This English index covers all 114 posts in Wirer's Fabia III archive. Most artic
 - **Custom cluster LEDs.** Later wrote up indicator circuits for dipped beams, mirror heat and BSD, including a combined dipped-beam and BSD arrangement. [Cluster indicators](https://wirer.sk/f3_led-kontrolky/)
 - **Cluster lens polish.** Removed scratches from the transparent cluster lens and documented the result. [Cluster lens](https://wirer.sk/f3_budiky-lestenie/)
 
+[↑ Contents](#contents)
+
 ## Project Quiet and trim removal
 
 - **1. Damped roof grab handles.** Added small dampers so the handles return quietly. [Grab handle dampers](https://wirer.sk/f3_ticho-madla/)
@@ -112,6 +124,8 @@ This English index covers all 114 posts in Wirer's Fabia III archive. Most artic
 - **3. Interior sound deadening.** Photo report of the areas he treated, including the door skins and trim with STP Gold. [Sound deadening](https://wirer.sk/f3_ticho-interier/)
 - **4. Fabric tape for rattles.** Traced contact points in trim, clips and handles and used tape to reduce noise. [Fabric tape fixes](https://wirer.sk/f3_ticho-izolacka/)
 - **Sun visor and grab handle removal.** Shared Fabia, Octavia and Superb article that compares a commercial tool with a tool he made for releasing the fasteners. References his Fabia roof rail, headliner and vanity lamp jobs. [Trim removal tools](https://wirer.sk/naradie-slnecna-clona/)
+
+[↑ Contents](#contents)
 
 ## Chassis and maintenance
 
@@ -124,6 +138,8 @@ This English index covers all 114 posts in Wirer's Fabia III archive. Most artic
 - **Front suspension series, part 3: anti-roll bar links.** Wrote up removal and replacement of the links. [Anti-roll bar links](https://wirer.sk/f3_tycky-stabilizator/)
 - **Front suspension series, part 4: strut mounts and dampers.** Replaced the front dampers and top mounts. The build log records that a later OE top mount swap still did not solve the squeak. [Strut mounts and dampers](https://wirer.sk/f3_horne-ulozenie/)
 
+[↑ Contents](#contents)
+
 ## VCDS manuals and build history
 
 - **Fabia III VCDS manual.** The author published five revisions for his 2016 car. The linked pages contain release notes and links to the original downloads. The full v2.2 manual remains outside the scope of this catalog. [v2.2](https://wirer.sk/vcds2-2/) · [v2.1](https://wirer.sk/vcds2-1/) · [v2.0](https://wirer.sk/vcds2/) · [v1.1](https://wirer.sk/vcds-kodovanie-fabia-iii-2016-v1-1/) · [v1.0](https://wirer.sk/tut-vcds-kodovanie-fabia-iii-2016-v1-0/)
@@ -131,6 +147,8 @@ This English index covers all 114 posts in Wirer's Fabia III archive. Most artic
 - **Main chronology.** Lists work done, repairs, experiments and service history from 2016 to 2022. [Fabia III change log](https://wirer.sk/f3zmeny/)
 - **Equipment challenge.** His wishlist for bringing the Ambition Plus closer to a top trim. Use the later articles and change log to tell which ideas were built. [Equipment wishlist](https://wirer.sk/vyzva_1/)
 - **Annual roundups.** Notes on what was completed, carried over or considered. [2018](https://wirer.sk/f3_bilancia_2018/) · [2019](https://wirer.sk/f3_bilancia_2019/) · [2021](https://wirer.sk/f3_bilancia-2021/)
+
+[↑ Contents](#contents)
 
 ## Other changes from the build log
 
@@ -147,7 +165,10 @@ These changes are reported in the [Fabia III chronology](https://wirer.sk/f3zmen
 | Repairs and upkeep | Repaired an oxidised exterior mirror connector and loose glass, replaced wipers, changed a rear wheel bearing and did paintless hail-dent repair. Also recorded routine oil, filter and spark plug changes, seat cleaning and an air conditioning cleaning experiment. |
 | Small accessories | Added a fuel-flap ice scraper with a tread gauge, a luggage torch, a snow brush, a jack and wheel wrench, and a strap for the tailgate when carrying long loads. |
 
+[↑ Contents](#contents)
+
 ## Coverage and link check
 
 On 2026-12-11, all 12 Fabia III archive pages were traversed and the subcategories were cross-checked against the main archive. All 114 article destinations and 11 additional pages within the linked Bi-LED, mirror dip and steering wheel builds opened successfully. Some older links in the change log redirected to newer slugs. The index uses the final article URLs, including a corrected mirror dip URL without the stray trailing space found in the change log. [VCDS](https://wirer.sk/category/fabia3/kodovanie_f3/) · [Project Quiet](https://wirer.sk/category/fabia3/ticho/) · [Infotainment](https://wirer.sk/category/fabia3/f3-radio/) · [Service](https://wirer.sk/category/fabia3/f3-servis/)
 
+[↑ Contents](#contents)

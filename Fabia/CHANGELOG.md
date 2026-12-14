@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-14
+
+- Replaced the custom heading suffixes in 61 tutorials and 17 community findings with native GitHub heading targets. Added return links to the diagnostics and Wirer sections.
+
 ## 2026-12-11
 
 - Expanded the Wirer catalog to all 114 Fabia III archive posts, with verified direct article links and summaries of coding, hardware, repairs and other DIY work. Added direct links to the engine bay lighting project and all eight pages of the facelift Bi-LED installation.
