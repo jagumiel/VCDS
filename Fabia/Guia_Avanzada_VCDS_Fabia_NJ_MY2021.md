@@ -6,6 +6,8 @@
 
 ## Índice
 
+- [Diagnóstico paso a paso del Fabia con VCDS](Advanced_VCDS_Diagnostics.md) — Mapas, registros y comprobaciones de solo lectura.
+
 1. [Resumen por secciones y catálogo](#resumen-por-secciones)
 2. [Alcance y compatibilidad](#alcance-y-compatibilidad)
 3. [Preparación, copia y reversión](#preparación-copia-y-reversión)

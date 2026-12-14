@@ -4,7 +4,7 @@ This repository organizes research, VCDS coding notes, and validation records by
 
 ## Vehicle folders
 
-- [Fabia](Fabia/README.md) — Škoda Fabia III (NJ): tweak catalog, compatibility research, sources, and validation template.
+- [Fabia](Fabia/README.md) — Škoda Fabia III (NJ) facelift, MY2021 1.0 TSI DKLD. [VCDS procedures](Fabia/Skoda_Fabia_NJ_Coding_Tweaks.md) · [Diagnóstico en español](Fabia/Advanced_VCDS_Diagnostics.md) · [Wirer projects](Fabia/Retrofit_Candidates_Wirer.md)
 - [Octavia](Octavia/README.md) — Škoda Octavia III (5E) facelift, 2017 Like Liftback 1.0 TSI DSG. [VCDS procedures](Octavia/Skoda_Octavia_5E_Coding_Tweaks.md) · [Diagnóstico en español](Octavia/Advanced_VCDS_Diagnostics.md) · [Wirer projects](Octavia/Retrofit_Candidates_Wirer.md)
 
 ## Privacy and diagnostic files
