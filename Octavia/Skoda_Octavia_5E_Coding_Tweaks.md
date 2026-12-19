@@ -2,7 +2,7 @@
 
 [Octavia home](README.md) · [Compatibility](COMPATIBILITY.md) · [Diagnóstico en español](Advanced_VCDS_Diagnostics.md) · [Wirer projects](Retrofit_Candidates_Wirer.md) · [Source notes](SOURCES.md)
 
-**2017 Like Liftback, 1.0 TSI DSG.** Start by checking your fitted modules. All entries await vehicle validation. The guide contains 97 conditional procedures and 17 read-only checks. [What the labels mean](COMPATIBILITY.md#reading-the-guide). The index jumps to local instructions. For offline use, save this Markdown file on your phone before going to the garage.
+**2017 Like Liftback, 1.0 TSI DSG.** See the [vehicle assessment](COMPATIBILITY.md) and [illustrated session record](VALIDATION.md) before choosing among the 97 procedures and 17 read-only checks. The [guide labels](COMPATIBILITY.md#reading-the-guide) describe equipment requirements. The session record distinguishes observed fields from verified results.
 
 ## Contents
 
@@ -174,7 +174,7 @@
 
 **Needle sweep** · Like candidate
 
-Analogue cluster with a labelled staging flag.
+The [Like cluster screenshots](VALIDATION.md#cuadro) show byte 1 changing from `A4` to `A5` in the helper. The lap timer shares the same byte.
 
 1. Select → **17** → **Coding – 07 → Long Coding Helper**. Record the original coding before editing.
 2. Set byte 1 bit 0, Gauge Test / Needle Sweep (Staging). Exit the helper, review the changed bits and press **Do It!**.
@@ -189,7 +189,7 @@ Analogue cluster with a labelled staging flag.
 
 **Oil temperature** · Like candidate
 
-Check the trip computer and the Bolero driving-data checklist first. Analogue needles alone do not identify the display firmware.
+The [Like scan](COMPATIBILITY.md#lecturas-previas) already has byte 10 bit 1 set. Check the trip computer and Bolero driving-data checklist first. Leave the bit set if the label matches.
 
 1. Select → **17** → **Coding – 07 → Long Coding Helper**. Record the original coding before editing.
 2. Set byte 10 bit 1, Display Oil Temperature. Exit the helper, review the changed bits and press **Do It!**.
@@ -204,7 +204,7 @@ Check the trip computer and the Bolero driving-data checklist first. Analogue ne
 
 **Refuel quantity** · Like candidate
 
-Requires a compatible trip display.
+The [Like scan](COMPATIBILITY.md#lecturas-previas) has byte 10 bit 4 clear. Confirm the label and trip display support first.
 
 1. Select → **17** → **Coding – 07 → Long Coding Helper**. Record the original coding before editing.
 2. Set byte 10 bit 4, Volume to Be Replenished. Preserve the oil temperature flag in the same byte. Exit the helper, review the changed bits and press **Do It!**.
@@ -219,10 +219,12 @@ Requires a compatible trip display.
 
 **Lap timer** · Like candidate
 
-Requires a display with a selectable timer page.
+The [Like cluster](VALIDATION.md#cuadro) exposes this field in long coding. Use one route only.
 
-1. Select → **17** → **Adaptation – 10**. Record the original values before editing.
-2. Select Lap counter and change it to Display. Save each new value with **Do It!** and confirm.
+1. Select → **17** → **Coding – 07 → Long Coding Helper**. Record byte 1 and locate bit 3, `Lap counter`.
+2. Select that bit, preserve bit 0 (staging) and all other fields, exit the helper and review the change before **Do It!**.
+
+On clusters that expose the setting in **Adaptation – 10** instead, record the original Lap counter value and select Display.
 
 **Check.** Open the main cluster menu and start, stop and reset the timer while parked.
 
@@ -345,7 +347,7 @@ Read only. Owners report removal on later clusters, including around MY16.
 Confirm Climatronic with an AUTO key and fan scale.
 
 1. Select → **08** → **Coding – 07 → Long Coding Helper**. Record the original coding before editing.
-2. Set byte 11 bit 6, Blower Status Display in AUTO-mode active. Exit the helper, review the changed bits and press **Do It!**.
+2. On the [Like Climatronic](VALIDATION.md#climatronic), use the byte 11 bits 6–7 dropdown for `Blower display in auto operation`. Select activated (`40` in the field). The helper showed the complete byte changing from `08` to `48`. Preserve the other fields. Exit the helper, review the change and press **Do It!**.
 
 **Check.** Select AUTO and change the temperature request. The bars should change while AUTO stays selected.
 
@@ -433,7 +435,7 @@ Check that the luggage lamps have independent control.
 
 **One press mirror folding** · Like candidate
 
-For power mirrors already folding from the remote. If the menu is missing, see the next procedure.
+The [Like BCM lists the mode channel](VALIDATION.md#retrovisores). Read its stored value first. If the menu is missing, see the next procedure.
 
 1. Select → **09** → Security Access – 16 → `31347` → Do It! → **Adaptation – 10**. Record the original values before editing.
 2. Search Spiegelverstellung or Access control 2 for Funk Spiegelanklappung Modus. Choose by lock command via remote control key for a short press. The alternative by convenience operation via remote control key uses a hold. Save each new value with **Do It!** and confirm.
@@ -448,7 +450,7 @@ For power mirrors already folding from the remote. If the menu is missing, see t
 
 **Remote folding menu** · Like candidate
 
-Verify both mirrors fold fully with the rotary switch. Photograph coding in both doors before changing it.
+The [Like scan and passenger door screenshot](VALIDATION.md#retrovisores) show bit 6 set in both doors at baseline. Check the BCM and menu first. Verify both mirrors fold fully with the rotary switch.
 
 1. Select → **52** → **Coding – 07 → Long Coding Helper**. Record the original coding before editing.
 2. Enable byte 4 bit 6, Comfort Mirror Folding, on 52. Exit the helper, review the changed bits and press **Do It!**. Repeat on 42 only if the same label appears.
@@ -464,7 +466,7 @@ Verify both mirrors fold fully with the rotary switch. Photograph coding in both
 
 **Passenger mirror dip** · Experimental
 
-Experimental. Folding and heating do not prove position feedback. A MY17 Scout owner reported failure. First mark the normal view.
+**No effect on the tested Like.** [The owner reported](VALIDATION.md#retrovisores) that the passenger mirror did not dip in reverse. The final settings in 52 and 09 are unknown. For a separate trial, first mark the normal view.
 
 1. Select → **52** → **Coding – 07 → Long Coding Helper**. Record the original coding before editing.
 2. Set byte 4 bits 2 and 3 only if labelled Reverse Gear Mirror Dipping and Position Memory for Reverse Gear Mirror Dipping. Exit the helper, review the changed bits and press **Do It!**.
@@ -572,7 +574,7 @@ For a BCM with both retained-power fields.
 
 **Rain closing** · Experimental
 
-Conditional on a compatible RLFS subsystem. Older RLHS reports conflict. A rain sensor alone is insufficient.
+Skip this procedure on the [scanned Like](COMPATIBILITY.md#centralitas). It has RLHS, while this route requires a compatible RLFS subsystem. Older RLHS reports conflict.
 
 1. Select → **09** → Security Access – 16 → `31347` → Do It! → **Adaptation – 10**. Record the original values before editing.
 2. Under ZV Komfort or Access Control set Regenschliessen_ein_aus to active, Regenschliessen_art to Permanent and Menuesteuerung Regenschliessen to active. Save each new value with **Do It!** and confirm.
@@ -604,7 +606,7 @@ Requires keyless door handles, beyond a start button.
 
 **Sunroof comfort direction** · Conditional
 
-Only for a fitted and initialised powered roof.
+The [Like scan](COMPATIBILITY.md#centralitas) identifies a J245 sunroof controller under 09. Confirm roof initialisation and the named channel.
 
 1. Select → **09** → Security Access – 16 → `31347` → Do It! → **Adaptation – 10**. Record the original values before editing.
 2. Set SAD Richtung Komfortoeffnen to Open. Save each new value with **Do It!** and confirm.
@@ -877,7 +879,7 @@ Requires Vehicle Path Display support in the parking module. A rear-only system 
 
 **Identify KA1 versus KA2** · Like candidate · **Read only**
 
-Inspection only on a working installation. A camera image alone does not identify the version.
+The [Like scan](COMPATIBILITY.md#centralitas) identifies a dedicated 6C RVC Compact and a four-channel PDC at 10. Preserve the existing setup. The PR code still needs independent confirmation.
 
 1. Select → **5F**. Leave all values as found.
 2. Check the gateway installation list and scan for 6C. Inspect 5F byte 19 bit 4 for Rear View Camera Low, and 10 byte 2 bits 4–5 for Camera type.
@@ -1000,7 +1002,7 @@ Check the current rear LED behaviour and local light requirements. This variant 
 
 **Cornering fog lamps** · Conditional
 
-Only for matching fog outputs. Verify Leuchte12NL LB45 and Leuchte13NL RB5 and unused B slots. Stop if already assigned.
+**No effect on the tested Like.** The owner reported that the fog lamps did not provide cornering light. [The two readings](VALIDATION.md#luces-de-giro) show B 12 inactive and B 13 already assigned to right cornering. Check both complete output groups together. The following procedure requires matching fog outputs and two unused B slots.
 
 1. Select → **09** → Security Access – 16 → `31347` → Do It! → **Adaptation – 10**. Record the original values before editing.
 2. Set Lichtfunktion B 12 to Abbiegelicht links on the left and Lichtfunktion B 13 to Abbiegelicht rechts on the right. Save individually. Save each new value with **Do It!** and confirm.
@@ -1490,7 +1492,7 @@ Requires a compatible navigation source. Bolero projection alone is insufficient
 
 **Offroad information screen** · Other equipment
 
-For compatible navigation MIB2 with compass data, such as Amundsen. Treat the Like Bolero as unsupported pending identification.
+For compatible navigation MIB2 with compass data, such as Amundsen. Skip on the scanned Bolero unless a compatible navigation source is established.
 
 1. Select → **5F** → Security Access – 16 → `20103` → Do It! → **Adaptation – 10**. Record the original values before editing.
 2. Activate Car_Function_List_BAP_Gen2 → compass_0x15. In Car_Function_Adaptations_Gen2 enable menu_display_Compass and the matching over_threshold_high field. Save each new value with **Do It!** and confirm.
@@ -1565,7 +1567,7 @@ Read only on unfamiliar radar versions. The Like has conventional cruise control
 
 **Air Care activation** · Experimental
 
-Experimental. A 2017 Combi report lists Climatronic software 1403 or later, Gateway 1244/2244 or later in its series and MIB STD2/HIGH2 from MY17. Match the family and installed filtration equipment first.
+The [Like baseline](COMPATIBILITY.md#lecturas-previas) already matches the published field value. Check the climate screen and [memory option](#tweak-013) first. A 2017 Combi report lists Climatronic software 1403 or later, Gateway 1244/2244 or later in its series and MIB STD2/HIGH2 from MY17. Match the family and installed filtration equipment first.
 
 1. Select → **08** → **Coding – 07 → Long Coding Helper**. Record the original coding before editing.
 2. Look for the named filtering_interior_air field in byte 15 bits 5–6. Choose Installed (20 hex in the field). Preserve the rest of byte 15, particularly personalisation. Do not write 20 over the entire byte. Exit the helper, review the changed bits and press **Do It!**.

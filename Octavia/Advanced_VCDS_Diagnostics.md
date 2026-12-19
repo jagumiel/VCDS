@@ -2,7 +2,7 @@
 
 [Inicio](README.md) · [Ajustes VCDS](Skoda_Octavia_5E_Coding_Tweaks.md) · [Ficha de validación](VALIDATION.md)
 
-**Referencia de 2017.** Liftback Like 1.0 TSI de 115 CV, DSG de siete velocidades con levas, Bolero y cuadro analógico. El primer Auto-Scan permitirá confirmar códigos de motor y caja, variante de los sensores y versiones de las centralitas. Los identificadores IDE son pistas de búsqueda observadas en registros VAG. Comprueba siempre el nombre, la unidad y el estado de validez que muestre tu coche.
+**Referencia de 2017.** Liftback Like 1.0 TSI de 115 CV, DSG de siete velocidades con levas, Bolero y cuadro analógico. El [primer Auto-Scan](COMPATIBILITY.md#centralitas) identifica 15 centralitas, motor CHZD y caja DQ200. Los identificadores IDE son pistas de búsqueda observadas en registros VAG. Comprueba siempre el nombre, la unidad y el estado de validez que muestre tu coche.
 
 ## Índice
 
@@ -64,7 +64,7 @@ En **01 → Advanced Measuring Values** separa las lecturas en tres registros br
 
 ## DSG y embragues
 
-**Identifica la caja.** El conjunto 1.0 TSI de 85 kW se ofreció con DSG de siete marchas. DQ200/0CW es una hipótesis de trabajo hasta leer 02. Anota el componente y el ASAM. Si aparece otra familia, usa sus canales y mantenimiento específicos. [Ficha técnica de Škoda](https://cdn.skoda-storyboard.com/2016/06/SKODA_OCTAVIA_Model_Year_2017_en.pdf#page=1)
+**Caja de esta unidad.** En 02 figura `GSG DQ200G2_M`, referencia de software `0CW 300 040 S`, versión `1003` y ASAM `EV_TCMDQ200021 001001`. Usa los canales disponibles en esa versión. [Ficha técnica de Škoda](https://cdn.skoda-storyboard.com/2016/06/SKODA_OCTAVIA_Model_Year_2017_en.pdf#page=1)
 
 1. En **02 → Fault Codes** guarda fallos y datos de entorno. Después abre **Advanced Measuring Values**. Con la caja en P busca `Transmission temperature`, `Control module temperature`, `Clutch temperature` y `Hydraulic pressure`. Diferencia temperatura de la mecatrónica, del fluido y estimaciones térmicas de cada embrague. Registra solo señales disponibles y válidas.
 2. Crea un registro corto con `Clutch 1 actual position`, `Clutch 2 actual position`, `Gear`, `Engine speed` y `Vehicle speed`. Anota si el tirón sucede en frío o caliente, en una transición concreta, al maniobrar o al reducir. Repite el recorrido con carga comparable. [Registro DQ200 de un propietario de Octavia](https://www.briskoda.net/forums/topic/463504-dsg-7-dq200-gear-change-logging-via-vcds-for-info/)
@@ -91,7 +91,7 @@ En **19 → Advanced Measuring Values** busca `Battery voltage` (IDE01834), `Bat
 
 1. Lee averías de 09 y conserva su frecuencia y estado. Anota si el parpadeo ocurría solo al despertar el coche, con luces encendidas, al arrancar o al variar el régimen. Un pulso de comprobación, la regulación de la salida y el controlador electrónico de la lámpara son hipótesis diferentes.
 2. En el mapa de 09 busca `Abblendlicht`, `ABL`, `Lasttyp`, `Dimmwert` y las funciones de ambos lados. Identifica la salida de cruce por su función y el esquema del faro. Comprueba conector, alimentación y masa si también fallan las halógenas. Sin la referencia Philips y el mapa real no hay un ajuste confirmado. Los valores de matrícula, DRL o antinieblas corresponden a otros circuitos. [Experiencias con H7 en 5E](https://www.briskoda.net/forums/topic/441927-has-anyone-fitted-h7-led/)
-3. Para el aparcamiento, con el vehículo inmovilizado revisa 10 y busca distancias de cada sensor trasero. Compara las cuatro lecturas ante un objeto fijo, sin nadie detrás al seleccionar R. Revisa en 19 si figura 6C. Una cámara integrada en 5F puede funcionar sin dirección propia. Guarda el comportamiento actual de las líneas y del gráfico antes de cambiar nada. [Cámara y PDC](Skoda_Octavia_5E_Coding_Tweaks.md#tweak-047)
+3. Para el aparcamiento, con el vehículo inmovilizado revisa 10 y busca distancias de cada sensor trasero. Compara las cuatro lecturas ante un objeto fijo, sin nadie detrás al seleccionar R. Esta unidad tiene cámara RVC Compact en 6C. Comprueba por separado las líneas de vídeo y el gráfico del PDC. [Cámara y PDC](Skoda_Octavia_5E_Coding_Tweaks.md#tweak-047)
 
 [↑ Índice](#índice)
 

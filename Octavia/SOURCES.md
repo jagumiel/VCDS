@@ -2,7 +2,9 @@
 
 [Octavia home](README.md) · [Coding guide](Skoda_Octavia_5E_Coding_Tweaks.md) · [Wirer](Retrofit_Candidates_Wirer.md)
 
-Reviewed 14 December 2026. The evidence describes other cars. An actual 2017 Like Auto-Scan, controller maps and before/after observations are pending. The car profile comes from the owner. Škoda documents the 85 kW three-cylinder engine and seven-speed DSG option. [Škoda technical release](https://cdn.skoda-storyboard.com/2016/06/SKODA_OCTAVIA_Model_Year_2017_en.pdf#page=1)
+The 19 December 2026 [controller inventory](COMPATIBILITY.md#centralitas) uses the owner's private VCDS Auto-Scan. The [session record](VALIDATION.md) shows cropped fields from the same day. The owner reported that reverse mirror dip (020) and cornering fog lamps (055) did not work. Full adaptation maps and final readbacks remain outstanding. Ross-Tech explains how [Long Coding Helper passes a selection back to Coding](https://www.ross-tech.com/vcds/tour/recode_screen.html) and how [Adaptation distinguishes stored and proposed values](https://register.ross-tech.com/vcds/tour/adaptation_screen.php).
+
+The external procedures reviewed on 14 December 2026 describe other vehicles. The owner provided the trim and equipment profile. Škoda documents the 85 kW three-cylinder engine and seven-speed DSG option. [Škoda technical release](https://cdn.skoda-storyboard.com/2016/06/SKODA_OCTAVIA_Model_Year_2017_en.pdf#page=1)
 
 ## Coding evidence
 

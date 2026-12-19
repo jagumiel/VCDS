@@ -1,6 +1,19 @@
 # Škoda Octavia III 5E facelift
 
-**2017 Like Liftback · 1.0 TSI 115 PS (85 kW) · seven-speed DSG with paddles.** The owner reports Bolero, analogue instruments, digital climate control, rear parking sensors and camera, conventional cruise control, rain and light sensing, heated folding mirrors, halogen front lights and LED rear lights. No driver assistance camera or radar is reported. The first Auto-Scan is pending.
+**2017 Like Liftback · 1.0 TSI 115 PS (85 kW) · seven-speed DSG with paddles.** The first Auto-Scan identifies the CHZD engine, DQ200 gearbox, Climatronic, RLHS sensor, sunroof controller, four-channel rear PDC and dedicated reversing camera. The owner reports Bolero, analogue instruments, conventional cruise control, heated folding mirrors, halogen front lights and LED rear lights.
+
+## Sesión del 19 de diciembre de 2026
+
+[15 centralitas](COMPATIBILITY.md#centralitas) · [Compatibilidad de los 114 ajustes](COMPATIBILITY.md) · [Registro con capturas](VALIDATION.md)
+
+| Pruebas y consultas | Resultado documentado |
+|---|---|
+| [Barrido y cronómetro](VALIDATION.md#cuadro) | Ambas opciones aparecen en el byte 1 del cuadro. |
+| [Ventilador en AUTO](VALIDATION.md#climatronic) | El Climatronic permite seleccionar la visualización en los bits 6–7. |
+| [Plegado y bajada del espejo](VALIDATION.md#retrovisores) | **020 sin efecto.** El espejo del acompañante no bajó al poner la marcha atrás. El plegado con el mando es independiente. |
+| [Luces de giro](VALIDATION.md#luces-de-giro) | **055 sin efecto.** Los antinieblas no funcionaron como luces de giro. |
+
+El propietario confirmó los resultados de 020 y 055. Queda pendiente confirmar el funcionamiento del barrido, el cronómetro y las barras en AUTO.
 
 ## Garage shortcuts
 
