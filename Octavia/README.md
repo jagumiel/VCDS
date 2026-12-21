@@ -8,12 +8,13 @@
 
 | Pruebas y consultas | Resultado documentado |
 |---|---|
-| [Barrido y cronómetro](VALIDATION.md#cuadro) | Ambas opciones aparecen en el byte 1 del cuadro. |
-| [Ventilador en AUTO](VALIDATION.md#climatronic) | El Climatronic permite seleccionar la visualización en los bits 6–7. |
+| [001 · Barrido de agujas](VALIDATION.md#barrido-de-agujas) | Ambas agujas recorren la escala y regresan a cero al dar contacto. [GIF antes y después](images/2026-12-19/001-barrido.gif) |
+| [004 · Cronómetro](VALIDATION.md#cronómetro) | El cuadro muestra la primera vuelta y permite detener la cuenta. [GIF de la prueba](images/2026-12-19/004-cronometro.gif) |
+| [012 · Ventilador en AUTO](VALIDATION.md#climatronic) | Las barras del mando central siguen encendidas al pulsar AUTO. [GIF antes y después](images/2026-12-19/012-auto.gif) |
 | [Plegado y bajada del espejo](VALIDATION.md#retrovisores) | **020 sin efecto.** El espejo del acompañante no bajó al poner la marcha atrás. El plegado con el mando es independiente. |
 | [Luces de giro](VALIDATION.md#luces-de-giro) | **055 sin efecto.** Los antinieblas no funcionaron como luces de giro. |
 
-El propietario confirmó los resultados de 020 y 055. Queda pendiente confirmar el funcionamiento del barrido, el cronómetro y las barras en AUTO.
+Los vídeos documentan los resultados de 001, 004 y 012. El propietario confirmó los de 020 y 055.
 
 ## Garage shortcuts
 

@@ -174,7 +174,7 @@
 
 **Needle sweep** · Like candidate
 
-The [Like cluster screenshots](VALIDATION.md#cuadro) show byte 1 changing from `A4` to `A5` in the helper. The lap timer shares the same byte.
+The [before and after comparison](VALIDATION.md#barrido-de-agujas) shows both needles sweeping at ignition. The [coding screenshots](VALIDATION.md#codificación-del-cuadro) show byte 1 changing from `A4` to `A5` in the helper. The lap timer shares the same byte.
 
 1. Select → **17** → **Coding – 07 → Long Coding Helper**. Record the original coding before editing.
 2. Set byte 1 bit 0, Gauge Test / Needle Sweep (Staging). Exit the helper, review the changed bits and press **Do It!**.
@@ -219,7 +219,7 @@ The [Like scan](COMPATIBILITY.md#lecturas-previas) has byte 10 bit 4 clear. Conf
 
 **Lap timer** · Like candidate
 
-The [Like cluster](VALIDATION.md#cuadro) exposes this field in long coding. Use one route only.
+The [Like cluster](VALIDATION.md#codificación-del-cuadro) exposes this field in long coding. The [recorded trial](VALIDATION.md#cronómetro) shows the first lap starting and pausing. Use one route only.
 
 1. Select → **17** → **Coding – 07 → Long Coding Helper**. Record byte 1 and locate bit 3, `Lap counter`.
 2. Select that bit, preserve bit 0 (staging) and all other fields, exit the helper and review the change before **Do It!**.
@@ -344,7 +344,7 @@ Read only. Owners report removal on later clusters, including around MY16.
 
 **Fan bars in AUTO** · Like candidate
 
-Confirm Climatronic with an AUTO key and fan scale.
+Confirm Climatronic with an AUTO key and fan scale. The [before and after comparison](VALIDATION.md#climatronic) shows the fan bars staying lit when AUTO is selected.
 
 1. Select → **08** → **Coding – 07 → Long Coding Helper**. Record the original coding before editing.
 2. On the [Like Climatronic](VALIDATION.md#climatronic), use the byte 11 bits 6–7 dropdown for `Blower display in auto operation`. Select activated (`40` in the field). The helper showed the complete byte changing from `08` to `48`. Preserve the other fields. Exit the helper, review the change and press **Do It!**.

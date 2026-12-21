@@ -4,11 +4,25 @@
 
 ## Pruebas del 19 de diciembre de 2026
 
-[Cuadro](#cuadro) · [Climatronic](#climatronic) · [Retrovisores](#retrovisores) · [Luces de giro](#luces-de-giro) · [Centralitas y compatibilidad](COMPATIBILITY.md)
+[Barrido](#barrido-de-agujas) · [Cronómetro](#cronómetro) · [Climatronic](#climatronic) · [Retrovisores](#retrovisores) · [Luces de giro](#luces-de-giro) · [Centralitas y compatibilidad](COMPATIBILITY.md)
 
 El Auto-Scan de las 11:19 con VCDS 26.9.0.3 es anterior a las capturas. Permite cotejar los bytes de partida. Las capturas muestran lo que se seleccionó en el asistente o se leyó en la centralita. El propietario comunicó el resultado de las pruebas 020 y 055. Faltan la relectura de los valores finales y el escaneo posterior. Los valores hexadecimales de esta página corresponden a esta sesión.
 
 ### Cuadro
+
+#### Barrido de agujas
+
+Al dar contacto, las agujas del cuentarrevoluciones y del velocímetro recorren las dos escalas y vuelven a cero. La comparación del [ajuste 001](Skoda_Octavia_5E_Coding_Tweaks.md#tweak-001) sincroniza el encendido de los testigos en ambas tomas.
+
+![Antes, las agujas permanecen en cero. Después, ambas suben hasta el final de la escala y vuelven al inicio.](images/2026-12-19/001-barrido.gif)
+
+#### Cronómetro
+
+El [ajuste 004](Skoda_Octavia_5E_Coding_Tweaks.md#tweak-004) añade la opción **Cronómetro** al menú del cuadro. Al pulsar **Inicio** aparece **Vuelta 1**. La cuenta se detiene en 2,9 segundos y el menú ofrece **Continuar**.
+
+![Selección de Cronómetro, inicio y pausa de la primera vuelta en 00:02.9](images/2026-12-19/004-cronometro.gif)
+
+#### Codificación del cuadro
 
 En **17 → Coding – 07 → Long Coding Helper**, el [barrido de agujas (001)](Skoda_Octavia_5E_Coding_Tweaks.md#tweak-001) y el [cronómetro (004)](Skoda_Octavia_5E_Coding_Tweaks.md#tweak-004) comparten el byte 1. En este cuadro el cronómetro figura como `Lap counter` en la codificación larga.
 
@@ -24,9 +38,13 @@ En **17 → Coding – 07 → Long Coding Helper**, el [barrido de agujas (001)]
 
 ![Byte 1 con Staging y Lap counter seleccionados](images/2026-12-19/17-lap-counter.png)
 
-Para validar cada función por separado, comprobar el barrido al dar contacto tras un periodo de reposo y buscar el cronómetro en el menú del cuadro con el coche parado. Si se quiere retirar solo el cronómetro, revisar el bit 3 y conservar el estado actual de los demás bits.
+Si se quiere retirar solo el cronómetro, revisar el bit 3 y conservar el estado actual de los demás bits.
 
 ### Climatronic
+
+Al pulsar **AUTO** en el mando derecho, el testigo se enciende en ambas tomas. Antes del ajuste se apagan las barras del mando central. Después, las barras permanecen visibles y muestran la velocidad del ventilador en modo automático.
+
+![Comparación al pulsar AUTO. En la toma inferior siguen encendidos los segmentos del mando central.](images/2026-12-19/012-auto.gif)
 
 En **08 → Coding – 07 → Long Coding Helper**, las [barras del ventilador en AUTO (012)](Skoda_Octavia_5E_Coding_Tweaks.md#tweak-012) se eligen en un desplegable de los bits 6–7 del byte 11. El valor del campo pasó de `00` a `40` en el asistente. El byte completo pasó de `08` a `48`.
 
@@ -34,7 +52,7 @@ En **08 → Coding – 07 → Long Coding Helper**, las [barras del ventilador e
 
 ![Selección 40 para visualizar el ventilador en AUTO](images/2026-12-19/08-auto-on.png)
 
-Queda por comprobar si las barras varían al cambiar la temperatura solicitada mientras AUTO permanece encendido.
+La prueba muestra el paso de regulación manual a AUTO. Queda por comprobar cómo varían las barras al cambiar la temperatura solicitada.
 
 ### Retrovisores
 
